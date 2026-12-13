@@ -1,69 +1,91 @@
-# RevNook website: Netlify deploy guide
+# RevNook website
 
-## What's in this folder
+Multi-page site with a blog, built with [Eleventy](https://www.11ty.dev/) and Tailwind CSS. Netlify builds it automatically from GitHub every time something changes.
+
+## Pages
+
+| Page | Address | Edit this file |
+|---|---|---|
+| Home | `/` | `src/index.njk` |
+| Services | `/services/` | `src/services.njk` |
+| How it works | `/how-it-works/` | `src/how-it-works.njk` |
+| About | `/about/` | `src/about.njk` |
+| FAQ | `/faq/` | `src/_data/faq.json` (questions and answers) |
+| Contact | `/contact/` | `src/contact.njk` |
+| Blog | `/blog/` | posts live in `src/blog/posts/` |
+
+Shared pieces (hero, process, fit section, bio, contact band, footer) are in `src/_includes/sections/`. Change one there and it updates on every page that uses it.
+
+## Replacing your current site on GitHub (one time)
+
+This project needs a build step, so it replaces the old files rather than sitting next to them.
+
+1. In your GitHub repo, delete the old `site/`, `source/`, `netlify.toml` and `README.md` (open each → ⋯ → Delete, then commit).
+2. Click **Add file → Upload files** and drag in **everything inside this folder**, including the hidden files `.pages.yml` and `.gitignore`. On a Mac, press **Cmd + Shift + .** in Finder to show hidden files.
+3. Commit. Netlify reads the new `netlify.toml`, runs `npm run build`, and publishes the `_site` folder. The first build takes 1 to 2 minutes.
+4. In Netlify, open **Site configuration → Build & deploy → Build settings** and make sure **Base directory is empty**. `netlify.toml` handles the rest.
+
+## Your settings, all in one file: `src/_data/site.json`
+
+- **`url`**: your website address. It's set to the Netlify staging address for now. **When you buy your domain, change this one line** (for example to `https://getrevnook.com`). Every page address, the sitemap, structured data, robots.txt, llms.txt and the RSS feed update automatically.
+- **`bookingUrl`**: paste your Google Calendar booking page or Calendly link here. Every "Let's talk" button on the contact band will use it. Leave it empty and the button opens an email instead.
+- **`email`** and **`phone`**: update if your contact details change, for example once your domain email is set up.
+
+## Writing blog posts
+
+### Option A: Pages CMS (recommended, browser editor)
+
+1. Go to https://pagescms.org and sign in with GitHub.
+2. Choose this repository. It reads `.pages.yml` and shows a **Blog posts** section.
+3. Click **Add an entry**, fill in the title, summary, date and keywords, and write the post.
+4. Click **Save**. That commits to GitHub, and Netlify publishes the post within a couple of minutes.
+
+Tick **Draft** to save a post without publishing it. You can also edit the FAQ from Pages CMS.
+
+### Option B: on GitHub directly
+
+Add a new file in `src/blog/posts/` named like `2027-01-15-your-post-slug.md`:
+
+```markdown
+---
+title: "Your Post Title With the Main Keyword"
+description: "One or two sentences (about 150 characters) shown in Google results."
+date: 2027-01-15
+keywords: ["main keyword", "secondary keyword"]
+draft: false
+---
+
+Write the post here in Markdown. Use ## for section headings.
+```
+
+The address becomes `/blog/your-post-slug/`.
+
+## Blog SEO checklist (for every post)
+
+- **One main keyword per post**, in the title, the summary, the first paragraph and at least one `##` heading.
+- **Answer a real question** an agency owner would search, for example "how to get clients for a marketing agency". Clear answers near the top help with Google's AI results and AI assistants.
+- **Link to at least one page** (Services, How it works or Contact) and one related post.
+- **Aim for 800 to 1,500 words** of genuinely useful advice. Quality beats length.
+- **Publish consistently.** One solid post every 2 to 4 weeks beats ten posts in one month.
+- After publishing, use **Google Search Console → URL Inspection → Request indexing** to speed things up.
+
+## Working on your computer (optional)
 
 ```
-revnook-website/
-├── site/                 ← THIS is the website. Drag this folder into Netlify.
-│   ├── index.html        The homepage (all text is plain HTML, readable by Google and AI crawlers)
-│   ├── 404.html          Branded "page not found" page
-│   ├── styles.css        Compiled Tailwind styles
-│   ├── robots.txt        Tells search engines and AI crawlers they're welcome
-│   ├── sitemap.xml       List of pages for Google and Bing
-│   ├── llms.txt          Plain-text summary of RevNook for AI assistants
-│   ├── site.webmanifest  App icon and theme color
-│   ├── _headers          Netlify security and caching settings
-│   ├── images/           Logo, headshot, client logo, favicons, link-preview image
-│   └── fonts/            Montserrat, self-hosted for speed
-├── source/               Only needed if you change styles (see "Editing" below)
-├── netlify.toml          Only used if you deploy from GitHub
-└── README.md             This file
+npm install
+npm start        # live preview at http://localhost:8080
+npm run build    # production build into _site/
 ```
 
-## Deploy in 5 minutes (drag and drop)
+Requires Node.js 20 or newer.
 
-1. Unzip this download.
-2. Sign up or log in at https://app.netlify.com (the free plan is fine).
-3. Go to **Sites → Add new site → Deploy manually**.
-4. Drag the **`site`** folder (not the whole `revnook-website` folder) onto the upload area.
-5. Netlify gives you a temporary address like `random-name.netlify.app`. Open it to check everything.
+## Ad landing page: `/fit-call/`
 
-To update the site later: go to your site in Netlify → **Deploys** → drag the updated `site` folder in again.
+A single-page landing page for Instagram and Facebook ads, with no menu or links. It's hidden from Google (noindex) and left out of the sitemap. Edit `src/fit-call.njk`. All test settings are in the labeled block at the top:
 
-## Connect revnook.com
+- **`calendarUrl`**: your Google Calendar booking page embed link (Calendar → your appointment schedule → Share → Website embed → copy the link inside `src="..."`).
+- **`headlineDefault`**: `"a"` ("Your agency's pipeline runs on referrals?") or `"b"` ("Good agencies deserve to grow."). For a split test, point two ads at `/fit-call/?h=a` and `/fit-call/?h=b`.
+- **`buttonText`** / **`stickyText`**: the main button and the sticky mobile button.
+- **`showPrice`**: `true` shows the pricing, `false` shows "Founding partner rate — ask on the call".
 
-1. In Netlify: **Domain management → Add a domain** → type `revnook.com`.
-2. Follow Netlify's DNS instructions (either point your registrar's nameservers to Netlify, or add the records it shows you).
-3. Netlify turns on HTTPS automatically once the domain connects.
-
-The site is set up for **https://revnook.com** (no "www"). If you choose `www.revnook.com` as the main address instead, update the address in `index.html` (canonical, og:url, structured data), `sitemap.xml`, `robots.txt` and `llms.txt`.
-
-## After launch: get found
-
-1. **Google Search Console** (https://search.google.com/search-console): add revnook.com, verify it, then submit `https://revnook.com/sitemap.xml`.
-2. **Bing Webmaster Tools** (https://www.bing.com/webmasters): import from Google Search Console. Bing results also power Microsoft Copilot and are used by several AI search tools.
-3. **Google Business Profile**: set one up as a service-area business.
-4. **LinkedIn**: put the website URL on the RevNook company page and your personal profile.
-5. **Test your link preview**: paste the URL into LinkedIn's Post Inspector (https://www.linkedin.com/post-inspector/).
-
-## Add your booking link
-
-Open `site/index.html`, search for `BOOKING_URL`, and paste your Google Calendar booking page or Calendly link between the quotes:
-
-```js
-var BOOKING_URL = 'https://calendar.app.google/your-link';
-```
-
-Until then, "Let's talk" opens an email to booker@revnook.com.
-
-## Editing
-
-- **Changing text:** edit `site/index.html` directly and redeploy. Every word on the page is in that file.
-- **Changing styles or adding new Tailwind classes:** rebuild `styles.css` so the new classes are included:
-  ```
-  cd source
-  npm install
-  npm run build:css
-  ```
-  (Requires Node.js. Text-only edits don't need this.)
-- **Updating Google and AI after big content changes:** update `llms.txt` to match, change the date in `sitemap.xml`, and keep the FAQ answers in the structured-data block at the top of `index.html` in step with the FAQ on the page.
+**Meta Pixel:** paste your Pixel code between the `META PIXEL: START` and `END` markers in `src/_includes/layouts/landing.njk`. The page already sends a `BookButtonClick` custom event when a booking button is tapped and `CalendarInteract` when someone starts using the calendar. See the `META "SCHEDULE" EVENT` comment in `src/fit-call.njk` for tracking completed bookings.

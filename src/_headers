@@ -12,3 +12,6 @@
 
 /styles.css
   Cache-Control: public, max-age=86400
+
+/fit-call/*
+  X-Robots-Tag: noindex

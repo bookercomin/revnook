@@ -1,8 +1,11 @@
+---
+permalink: /robots.txt
+eleventyExcludeFromCollections: true
+---
 # RevNook welcomes search engines and AI assistants.
 User-agent: *
 Allow: /
 
-# AI crawlers (listed explicitly so they know they are welcome)
 User-agent: GPTBot
 Allow: /
 User-agent: OAI-SearchBot
@@ -20,4 +23,4 @@ Allow: /
 User-agent: Applebot-Extended
 Allow: /
 
-Sitemap: https://revnook.com/sitemap.xml
+Sitemap: {{ site.url }}/sitemap.xml

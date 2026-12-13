@@ -1,0 +1,14 @@
+<section class="relative overflow-hidden bg-navy text-white">
+  <div class="dots absolute inset-0 opacity-60" aria-hidden="true"></div>
+  <svg class="hero-curve hidden md:block" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 0 H62 Q72 50 62 100 H0 Z" fill="#0A0D3F"></path>
+    <path d="M62 0 Q72 50 62 100" fill="none" stroke="#fff" stroke-width="2" vector-effect="non-scaling-stroke"></path>
+  </svg>
+  <div class="absolute inset-0 bg-navy/80 md:hidden" aria-hidden="true"></div>
+  <div class="relative mx-auto max-w-site px-4 sm:px-6 py-16 lg:py-20">
+    {%- if crumb %}<p class="text-[15px] font-semibold text-white/70"><a class="hover:text-sky-brand" href="{{ crumb.url }}">{{ crumb.label }}</a></p>{% endif %}
+    <h1 class="mt-2 text-[38px] sm:text-[52px] font-extrabold leading-[1.05] tracking-[-0.02em] max-w-[44rem] [text-wrap:balance]">{{ heading | safe }}</h1>
+    {%- if intro %}<p class="mt-5 text-lg sm:text-xl leading-relaxed text-white/85 max-w-[40rem]">{{ intro | safe }}</p>{% endif %}
+    {%- if meta %}<p class="mt-5 text-[15px] text-white/70">{{ meta | safe }}</p>{% endif %}
+  </div>
+</section>

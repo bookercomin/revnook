@@ -1,0 +1,21 @@
+{
+  "name": "revnook-website",
+  "version": "1.0.0",
+  "description": "RevNook website (Eleventy + Tailwind)",
+  "scripts": {
+    "build": "eleventy && npm run css",
+    "css": "tailwindcss -c tailwind.config.js -i src/styles/input.css -o _site/styles.css --minify",
+    "start": "run-p dev:*",
+    "dev:site": "eleventy --serve",
+    "dev:css": "tailwindcss -c tailwind.config.js -i src/styles/input.css -o _site/styles.css --watch"
+  },
+  "devDependencies": {
+    "@11ty/eleventy": "3.0.0",
+    "@11ty/eleventy-plugin-rss": "2.0.2",
+    "@tailwindcss/typography": "0.5.15",
+    "npm-run-all": "4.1.5",
+    "tailwindcss": "3.4.17"
+  },
+  "private": true,
+  "type": "module"
+}

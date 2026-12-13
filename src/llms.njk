@@ -1,0 +1,28 @@
+---
+permalink: /llms.txt
+eleventyExcludeFromCollections: true
+---
+# RevNook
+
+> RevNook is a fractional revenue partner for agencies, based in Utah County, Utah. RevNook does the selling for agencies: sales strategy, prospecting and outreach, discovery and sales calls, negotiating and closing, and the CRM and follow-up systems behind them. Once a deal is signed, the agency's own team delivers the work. Slogan: "{{ site.slogan }}"
+
+## Pages
+- [Services]({{ site.url }}/services/): what RevNook handles, what's not included, and how RevNook works as part of an agency's team
+- [How it works]({{ site.url }}/how-it-works/): the five phases of the first 90 days (Audit, Strategy, Build, Launch, Optimize) and who RevNook is a good fit for
+- [About]({{ site.url }}/about/): founder Booker Comin and the RevNook team
+- [FAQ]({{ site.url }}/faq/): common questions about scope, timing and working together
+- [Contact]({{ site.url }}/contact/): book a discovery call
+- [Blog]({{ site.url }}/blog/): sales advice for agency owners
+
+## Blog posts
+{% for post in collections.posts %}- [{{ post.data.title }}]({{ site.url }}{{ post.url }}): {{ post.data.description }}
+{% endfor %}
+## Founder
+Booker Comin, Founder and Lead Contact. He previously co-founded and ran a marketing agency, Roccia Marketing, working with 17 clients and leading its revenue, sales and finance operations, and has worked in front-line outbound sales as a sales development rep.
+
+## FAQ
+{% for item in faq %}- **{{ item.q }}** {{ item.a }}
+{% endfor %}
+## Contact
+- Email: {{ site.email }}
+- Phone: {{ site.phone }}

@@ -1,0 +1,205 @@
+---
+layout: layouts/landing.njk
+permalink: /fit-call/
+robots: "noindex"
+eleventyExcludeFromCollections: true
+title: "Book a 20-minute fit call | RevNook"
+description: "RevNook is the fractional sales team for agencies. We prospect, pitch and close under your agency's name. Book a 20-minute fit call."
+
+# =====================================================================
+#  TEST SETTINGS: change these to run ad tests. Nothing else to touch.
+# =====================================================================
+
+# HEADLINE TEST
+# Which headline shows by default: "a" or "b".
+# You can also force one from the ad link: /fit-call/?h=a or /fit-call/?h=b
+headlineDefault: "a"
+# Version A: wrap the highlighted words in <span class="swipe">...</span>
+headlineA: 'Your agency’s pipeline runs on <span class="swipe">referrals?</span>'
+# Version B
+headlineB: 'Good agencies deserve to <span class="swipe">grow.</span>'
+
+# BUTTON TEXT (used on every booking button, including the sticky mobile bar)
+buttonText: "Book a 20-min fit call"
+stickyText: "Book a call"
+
+# OFFER DISPLAY
+# true  = show the full pricing
+# false = show "Founding partner rate — ask on the call" instead
+showPrice: true
+
+# BOOKING CALENDAR
+# Paste your Google Calendar booking page link here. In Google Calendar:
+# open your appointment schedule → Share → Website embed → copy the link
+# inside src="..." (it ends in ?gv=true).
+calendarUrl: ""
+# =====================================================================
+---
+
+<style>
+  .lp-circle{position:absolute;border-radius:9999px;pointer-events:none}
+  html[data-headline="a"] .hl-b,html[data-headline="b"] .hl-a{display:none}
+  html:not([data-headline]) .hl-{{ "b" if headlineDefault == "a" else "a" }}{display:none}
+  .js .fade{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease}
+  .js .fade.in{opacity:1;transform:none}
+  .sticky-cta{transition:transform .25s ease}
+  .sticky-cta.away{transform:translateY(120%)}
+</style>
+
+<!-- 1. HERO ============================================================ -->
+<section class="relative overflow-hidden">
+  <span class="lp-circle w-[420px] h-[420px] -top-40 -right-44 bg-navy-700 sm:w-[560px] sm:h-[560px] sm:-right-40" aria-hidden="true"></span>
+  <span class="lp-circle w-28 h-28 -bottom-14 right-6 bg-sky-brand sm:w-36 sm:h-36 sm:-bottom-16 sm:right-16" aria-hidden="true"></span>
+  <div class="relative mx-auto max-w-[720px] px-5 sm:px-8 pt-8 pb-20 sm:pt-12 sm:pb-28">
+    <img src="/images/logo-white.png" alt="RevNook" width="640" height="92" class="h-7 w-auto sm:h-8">
+    <h1 class="mt-16 sm:mt-24 text-[40px] leading-[1.06] sm:text-[60px] font-extrabold tracking-[-0.02em] [text-wrap:balance]">
+      <span class="hl-a">{{ headlineA | safe }}</span>
+      <span class="hl-b">{{ headlineB | safe }}</span>
+    </h1>
+    <p class="mt-6 text-[18px] sm:text-xl leading-relaxed text-white/85 max-w-[34rem]">We’re the fractional sales team for agencies. We prospect, pitch, and close, so you can focus on the work.</p>
+    <a href="#book" id="heroCta" data-book class="btn btn-blue mt-9 w-full sm:w-auto text-[17px] !min-h-[56px] !px-7">{{ buttonText }}</a>
+    <p class="mt-4 text-[15px] text-white/60">For marketing, content, PR and ad agencies.</p>
+  </div>
+</section>
+
+<!-- 2. HOW IT WORKS ===================================================== -->
+<section class="bg-white text-navy">
+  <div class="mx-auto max-w-[720px] px-5 sm:px-8 py-16 sm:py-20">
+    <h2 class="fade text-[30px] sm:text-[40px] font-extrabold leading-[1.1] tracking-[-0.02em]">How it works</h2>
+    <ol class="mt-8 space-y-4">
+      {%- set steps = [
+        { t: "We prospect.", d: "We find the right companies and start the conversations.", c: "bg-sky-brand text-navy" },
+        { t: "We pitch.", d: "We run discovery and sales calls for your agency.", c: "bg-lilac-brand text-navy" },
+        { t: "We close.", d: "We negotiate within your pricing, then hand the deal to your team.", c: "bg-navy text-white" }
+      ] %}
+      {%- for s in steps %}
+      <li class="fade flex items-start gap-4 rounded-[22px] bg-mist p-5">
+        <span class="inline-flex w-12 h-12 shrink-0 items-center justify-center rounded-full {{ s.c }} text-lg font-extrabold">{{ loop.index }}</span>
+        <span><span class="block text-xl font-extrabold">{{ s.t }}</span><span class="block mt-1 text-[16px] leading-relaxed text-navy/75">{{ s.d }}</span></span>
+      </li>
+      {%- endfor %}
+    </ol>
+    <p class="fade mt-8 text-[17px] leading-relaxed text-navy/80">Outreach goes out from your domain, calls happen under your name, and you approve every message first.</p>
+  </div>
+</section>
+
+<!-- 3. FOUNDING PARTNER OFFER =========================================== -->
+<section class="relative overflow-hidden">
+  <div class="relative mx-auto max-w-[720px] px-5 sm:px-8 py-16 sm:py-20">
+    <h2 class="fade text-[30px] sm:text-[40px] font-extrabold leading-[1.1] tracking-[-0.02em]">Founding partner offer</h2>
+    <div class="fade mt-8 rounded-[26px] bg-white text-navy p-6 sm:p-8">
+      {%- if showPrice %}
+      <p class="text-[15px] font-semibold text-navy/60">Standard rate <s class="whitespace-nowrap">$5,000/mo</s></p>
+      <p class="mt-2 text-[40px] sm:text-[52px] font-extrabold leading-none tracking-[-0.02em] whitespace-nowrap">$2,500<span class="text-[22px] sm:text-[26px] font-bold">/mo</span></p>
+      <p class="mt-3 text-lg font-semibold leading-snug">+ 10% of closed deals, locked in for life.</p>
+      {%- else %}
+      <p class="text-[28px] sm:text-[34px] font-extrabold leading-tight tracking-[-0.01em]">Founding partner rate — ask on the call</p>
+      {%- endif %}
+      <div class="mt-6 flex flex-wrap gap-2">
+        <span class="rounded-full bg-lilac-brand px-4 py-2 text-[15px] font-bold">Only 2 founding spots</span>
+        <span class="rounded-full bg-mist px-4 py-2 text-[15px] font-bold">90-day minimum</span>
+      </div>
+    </div>
+    <p class="fade mt-6 text-[16px] leading-relaxed text-white/75">We won’t promise revenue numbers. We promise consistent effort and a process you can see.</p>
+  </div>
+</section>
+
+<!-- 4. BOOK A CALL ====================================================== -->
+<section id="book" class="bg-white text-navy scroll-mt-4">
+  <div class="mx-auto max-w-[720px] px-5 sm:px-8 pt-16 pb-12 sm:pt-20">
+    <div class="fade flex items-center gap-4">
+      <img src="/images/booker.jpg" alt="Booker Comin, founder of RevNook" width="72" height="72" loading="lazy" class="w-[72px] h-[72px] rounded-full object-cover object-top ring-4 ring-sky-brand">
+      <h2 class="text-[26px] sm:text-[34px] font-extrabold leading-[1.15] tracking-[-0.02em]">Hi, I’m Booker. Let’s see if we’re a fit.</h2>
+    </div>
+    <p class="fade mt-4 text-[16px] leading-relaxed text-navy/75">Pick a time below. It’s 20 minutes, no pressure, and you’ll know by the end whether RevNook makes sense for your agency.</p>
+
+    <div class="fade mt-8 overflow-hidden rounded-[22px] border border-navy/10 bg-white">
+      {%- if calendarUrl %}
+      <iframe id="calendar" src="{{ calendarUrl }}" title="Book a 20-minute fit call with Booker" class="block w-full h-[720px] sm:h-[680px]" style="border:0" loading="lazy"></iframe>
+      {%- else %}
+      <div class="flex min-h-[320px] flex-col items-center justify-center gap-3 bg-mist p-8 text-center">
+        <p class="text-lg font-bold">Booking calendar goes here</p>
+        <p class="max-w-[26rem] text-[15px] text-navy/70">Paste your Google Calendar booking link into <code>calendarUrl</code> at the top of <code>src/fit-call.njk</code>.</p>
+      </div>
+      {%- endif %}
+    </div>
+  </div>
+
+  <footer class="border-t border-navy/10 bg-navy text-white">
+    <div class="mx-auto max-w-[720px] px-5 sm:px-8 pt-10 pb-28 sm:pb-12">
+      <img src="/images/logo-white.png" alt="RevNook" width="640" height="92" loading="lazy" class="h-7 w-auto">
+      <p class="mt-4 text-[16px] font-semibold">Good agencies deserve to grow.</p>
+      <p class="mt-1 text-[15px] text-white/70 select-all">booker@revnook.com</p>
+    </div>
+  </footer>
+</section>
+
+<!-- STICKY MOBILE BUTTON (hidden on larger screens and once the calendar is on screen) -->
+<div id="stickyCta" class="sticky-cta fixed inset-x-0 bottom-0 z-50 sm:hidden bg-navy/95 backdrop-blur border-t border-white/10 px-4 pt-3" style="padding-bottom:max(12px, env(safe-area-inset-bottom))">
+  <a href="#book" data-book class="btn btn-blue w-full !min-h-[52px] text-[17px]">{{ stickyText }}</a>
+</div>
+
+<script>
+(function () {
+  // Smooth scroll to the calendar from every booking button.
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('[data-book]').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      e.preventDefault();
+      document.getElementById('book').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
+      // Optional: track button clicks as a custom event once the Pixel is installed.
+      if (window.fbq) fbq('trackCustom', 'BookButtonClick');
+    });
+  });
+
+  // Fade sections in once as they scroll into view.
+  var fades = document.querySelectorAll('.fade');
+  if ('IntersectionObserver' in window && !reduce) {
+    var fadeObs = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); fadeObs.unobserve(en.target); } });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    fades.forEach(function (el) { fadeObs.observe(el); });
+  } else {
+    fades.forEach(function (el) { el.classList.add('in'); });
+  }
+
+  // Hide the sticky mobile button while the booking section is on screen.
+  // Also hidden while the hero button is visible, so there's never two at once.
+  var sticky = document.getElementById('stickyCta'), book = document.getElementById('book'), hero = document.getElementById('heroCta');
+  if ('IntersectionObserver' in window && sticky && book && hero) {
+    var seen = { book: false, hero: true };
+    sticky.classList.add('away');
+    var ctaObs = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { seen[en.target === book ? 'book' : 'hero'] = en.isIntersecting; });
+      sticky.classList.toggle('away', seen.book || seen.hero);
+    }, { threshold: 0.05 });
+    ctaObs.observe(book); ctaObs.observe(hero);
+  }
+
+  // ==================== META "SCHEDULE" EVENT ====================
+  // Fire this when a booking is COMPLETED:
+  //
+  //   if (window.fbq) fbq('track', 'Schedule');
+  //
+  // Google Calendar booking pages don't tell the page when someone
+  // finishes booking, so this line can't run automatically here.
+  // Recommended: send "Schedule" from outside the page with Zapier or
+  // Make (trigger: new event on your booking calendar → action: Meta
+  // Conversions API "Schedule"). If you later switch to Calendly or
+  // Cal.com, listen for their "booking completed" message and call the
+  // line above.
+  //
+  // Meanwhile, this records when someone starts using the calendar
+  // (a useful signal of intent, not a confirmed booking):
+  var cal = document.getElementById('calendar'), sentInteract = false;
+  if (cal) {
+    window.addEventListener('blur', function () {
+      if (!sentInteract && document.activeElement === cal) {
+        sentInteract = true;
+        if (window.fbq) fbq('trackCustom', 'CalendarInteract');
+      }
+    });
+  }
+  // ===============================================================
+})();
+</script>

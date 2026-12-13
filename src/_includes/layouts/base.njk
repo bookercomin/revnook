@@ -1,0 +1,93 @@
+{%- set pageTitle = title + " | RevNook" if title and not homeTitle else (homeTitle or "RevNook") -%}
+{%- set canonical = site.url + page.url -%}
+{%- set shareImage = site.url + (ogImage or "/images/og-image.png") -%}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ pageTitle }}</title>
+<meta name="description" content="{{ description }}">
+<link rel="canonical" href="{{ canonical }}">
+<meta name="robots" content="{{ robots or 'index, follow, max-image-preview:large' }}">
+<meta name="theme-color" content="#0A0D3F">
+<meta property="og:type" content="{{ 'article' if layout == 'layouts/post.njk' else 'website' }}">
+<meta property="og:site_name" content="RevNook">
+<meta property="og:title" content="{{ pageTitle }}">
+<meta property="og:description" content="{{ description }}">
+<meta property="og:url" content="{{ canonical }}">
+<meta property="og:image" content="{{ shareImage }}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{ pageTitle }}">
+<meta name="twitter:description" content="{{ description }}">
+<meta name="twitter:image" content="{{ shareImage }}">
+<link rel="icon" href="/images/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="/images/favicon.png" sizes="96x96" type="image/png">
+<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="alternate" type="application/rss+xml" title="The RevNook Blog" href="/blog/feed.xml">
+<link rel="preload" href="/fonts/montserrat-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/montserrat-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/styles.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "ProfessionalService",
+      "@id": "{{ site.url }}/#business",
+      "name": "RevNook",
+      "legalName": "{{ site.legalName }}",
+      "url": "{{ site.url }}/",
+      "logo": "{{ site.url }}/images/logo-white.png",
+      "image": "{{ site.url }}/images/og-image.png",
+      "slogan": "{{ site.slogan }}",
+      "description": "RevNook works alongside agencies as their fractional revenue partner: sales strategy, prospecting and outreach, discovery and sales calls, negotiating and closing, and the CRM and follow-up systems behind them.",
+      "email": "{{ site.email }}",
+      "telephone": "{{ site.phoneE164 }}",
+      "address": { "@type": "PostalAddress", "addressLocality": "Orem", "addressRegion": "UT", "addressCountry": "US" },
+      "areaServed": { "@type": "Country", "name": "United States" },
+      "founder": { "@id": "{{ site.url }}/#booker" }
+    },
+    {
+      "@type": "Person",
+      "@id": "{{ site.url }}/#booker",
+      "name": "Booker Comin",
+      "jobTitle": "Founder",
+      "worksFor": { "@id": "{{ site.url }}/#business" },
+      "image": "{{ site.url }}/images/booker.jpg",
+      "url": "{{ site.url }}/about/",
+      "sameAs": ["{{ site.linkedin }}"]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "{{ site.url }}/#website",
+      "url": "{{ site.url }}/",
+      "name": "RevNook",
+      "publisher": { "@id": "{{ site.url }}/#business" }
+    }
+  ]
+}
+</script>
+</head>
+<body class="font-sans antialiased">
+<a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:rounded-full focus:bg-sky-brand focus:px-4 focus:py-2 focus:font-bold focus:text-navy">Skip to content</a>
+{% include "partials/nav.njk" %}
+<main id="main">
+{{ content | safe }}
+</main>
+{% include "sections/footer.njk" %}
+<script>
+(function () {
+  var btn = document.getElementById('menuBtn'), menu = document.getElementById('mobileMenu');
+  if (!btn || !menu) return;
+  btn.addEventListener('click', function () {
+    var open = menu.classList.toggle('hidden') === false;
+    btn.setAttribute('aria-expanded', String(open));
+  });
+})();
+</script>
+</body>
+</html>
