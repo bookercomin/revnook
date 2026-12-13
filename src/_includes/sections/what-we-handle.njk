@@ -1,28 +1,65 @@
-<section id="what" class="bg-mist">
+{%- set buildServices = [
+  { t: "TAM mapping and ICP segmentation", d: "We map every company you could sell to (your total addressable market), then sort them by how well they fit your ideal client profile, so outreach goes to the best-fit accounts first." },
+  { t: "Buying-signal detection", d: "We watch for signs a company may be ready to buy, like new funding, hiring for marketing roles, leadership changes or new locations, and put those accounts at the front of the line." },
+  { t: "Lead enrichment and waterfall filtering", d: "We find the right decision-makers and verified contact details by checking several data sources in turn, then filter out anyone who doesn't fit." },
+  { t: "Deliverability infrastructure", d: "We set up sending domains and mailboxes, configure authentication and warm them up, so your emails reach inboxes and your main domain stays protected." },
+  { t: "CRM, sequences and automations", d: "We set up or clean up your CRM, connect your tools, and build the sequences and email automations that nurture leads and keep every follow-up on schedule." },
+  { t: "AI reply routing and sales handoff", d: "Replies are sorted by intent automatically, interested prospects move quickly to a sales conversation, and signed deals hand off cleanly to your team." }
+] -%}
+{%- set runServices = [
+  { t: "Cold email and LinkedIn outbound", d: "Personalized outreach from your domain and your LinkedIn, written in your voice and approved by you before anything goes out." },
+  { t: "Founder-led content and trust layer", d: "Content in your voice on LinkedIn, plus the proof points prospects look for, like case studies and a strong profile, so they know who you are before the first call." },
+  { t: "Sales conversations and closing", d: "We run discovery and pitch calls in your name, negotiate within the pricing you approve, and close." },
+  { t: "Weekly optimization", d: "Every week we review results against the numbers that matter (meetings booked, opportunities created and pipeline) and adjust targeting, messaging and timing." }
+] -%}
+<section id="what" class="bg-white">
   <div class="mx-auto max-w-site px-4 sm:px-6 py-16 lg:py-24">
-    <div class="max-w-[46rem]">
-      <h2 class="text-[32px] sm:text-[42px] font-extrabold leading-[1.08] tracking-[-0.02em]">We focus on sales, so we can do it well.</h2>
-      <p class="mt-4 text-[17px] leading-relaxed text-navy/75">We don't just hand you a plan. We do the selling, and we set up the systems behind it.</p>
+    <div class="grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] gap-6 items-end">
+      <h2 class="text-[32px] sm:text-[42px] font-extrabold leading-[1.08] tracking-[-0.02em] [text-wrap:balance]">Your go-to-market system, built and run.</h2>
+      <p class="text-[17px] leading-relaxed text-navy/75">We don't just hand you a plan. In your first month we build your agency's full go-to-market (GTM) system: the data, the sending infrastructure and the AI-powered automations behind it. Then we run it and do the selling.</p>
     </div>
-    <div class="mt-10 grid lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)] gap-6">
-      <div class="rounded-[24px] bg-white p-6 sm:p-8">
-        <p class="font-bold text-lg">What we handle</p>
-        <ul id="handle" class="mt-5 grid sm:grid-cols-2 gap-x-6 gap-y-4">
-    <li class="flex items-start gap-3"><span class="mt-0.5 inline-flex w-6 h-6 shrink-0 items-center justify-center rounded-full bg-sky-brand"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0A0D3F" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"></path></svg></span><span class="font-medium leading-snug">Revenue strategy and growth opportunities</span></li>
-    <li class="flex items-start gap-3"><span class="mt-0.5 inline-flex w-6 h-6 shrink-0 items-center justify-center rounded-full bg-sky-brand"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0A0D3F" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"></path></svg></span><span class="font-medium leading-snug">Prospecting and outreach</span></li>
-    <li class="flex items-start gap-3"><span class="mt-0.5 inline-flex w-6 h-6 shrink-0 items-center justify-center rounded-full bg-sky-brand"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0A0D3F" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"></path></svg></span><span class="font-medium leading-snug">Discovery and sales meetings</span></li>
-    <li class="flex items-start gap-3"><span class="mt-0.5 inline-flex w-6 h-6 shrink-0 items-center justify-center rounded-full bg-sky-brand"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0A0D3F" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"></path></svg></span><span class="font-medium leading-snug">Negotiating and closing</span></li>
-    <li class="flex items-start gap-3"><span class="mt-0.5 inline-flex w-6 h-6 shrink-0 items-center justify-center rounded-full bg-sky-brand"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0A0D3F" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"></path></svg></span><span class="font-medium leading-snug">CRM, pipeline and follow-up systems</span></li>
-    <li class="flex items-start gap-3"><span class="mt-0.5 inline-flex w-6 h-6 shrink-0 items-center justify-center rounded-full bg-sky-brand"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0A0D3F" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"></path></svg></span><span class="font-medium leading-snug">Client retention and upsell opportunities</span></li></ul>
+
+    <div class="mt-12 grid lg:grid-cols-[260px_minmax(0,1fr)] gap-6 lg:gap-10">
+      <div>
+        <span class="inline-flex rounded-full bg-sky-brand/25 px-3 py-1 text-[13px] font-bold">Build · Month one</span>
+        <h3 class="mt-4 text-2xl font-extrabold leading-tight">We build your sales system.</h3>
+        <p class="mt-3 text-navy/75 leading-relaxed">During the Audit, Strategy and Build phases, we set up everything your outbound needs to run.</p>
       </div>
-      <div class="rounded-[24px] bg-navy text-white p-6 sm:p-8">
-        <p class="font-bold text-lg">What's not included</p>
-        <ul class="mt-5 space-y-3 text-[16px] text-white/80">
-          <li class="flex gap-3"><span class="mt-[9px] w-2 h-2 rounded-full bg-lilac-brand shrink-0"></span>Marketing your agency, social media or ads</li>
+      <ul class="grid sm:grid-cols-2 gap-4">
+        {%- for s in buildServices %}
+        <li class="rounded-[22px] bg-mist p-5 sm:p-6">
+          <p class="font-bold text-lg leading-snug">{{ s.t }}</p>
+          <p class="mt-2 text-[16px] leading-relaxed text-navy/75">{{ s.d }}</p>
+        </li>
+        {%- endfor %}
+      </ul>
+    </div>
+
+    <div class="mt-12 grid lg:grid-cols-[260px_minmax(0,1fr)] gap-6 lg:gap-10">
+      <div>
+        <span class="inline-flex rounded-full bg-lilac-brand/30 px-3 py-1 text-[13px] font-bold">Run · Every month</span>
+        <h3 class="mt-4 text-2xl font-extrabold leading-tight">We run it and do the selling.</h3>
+        <p class="mt-3 text-navy/75 leading-relaxed">From Launch on, we run the system, do the selling and keep improving it.</p>
+      </div>
+      <ul class="grid sm:grid-cols-2 gap-4">
+        {%- for s in runServices %}
+        <li class="rounded-[22px] {{ 'bg-navy text-white' if loop.last else 'bg-mist' }} p-5 sm:p-6">
+          <p class="font-bold text-lg leading-snug">{{ s.t }}</p>
+          <p class="mt-2 text-[16px] leading-relaxed {{ 'text-white/80' if loop.last else 'text-navy/75' }}">{{ s.d }}</p>
+        </li>
+        {%- endfor %}
+      </ul>
+    </div>
+
+    <div class="mt-12 rounded-[24px] border border-navy/10 p-6 sm:p-8 grid md:grid-cols-[260px_minmax(0,1fr)] gap-4 md:gap-10">
+      <p class="font-bold text-lg">What's not included</p>
+      <div>
+        <ul class="grid sm:grid-cols-3 gap-3 text-[16px] text-navy/80">
+          <li class="flex gap-3"><span class="mt-[9px] w-2 h-2 rounded-full bg-lilac-brand shrink-0"></span>Paid ads or general marketing for your agency</li>
           <li class="flex gap-3"><span class="mt-[9px] w-2 h-2 rounded-full bg-lilac-brand shrink-0"></span>Website work</li>
           <li class="flex gap-3"><span class="mt-[9px] w-2 h-2 rounded-full bg-lilac-brand shrink-0"></span>Delivering the client work we sell for you</li>
         </ul>
-        <p class="mt-6 text-[15px] text-white/65 leading-relaxed">If it isn't on our list, it's outside our scope. Clear lines keep the work focused.</p>
+        <p class="mt-4 text-[15px] text-navy/60 leading-relaxed">If it isn't listed above, it's outside our scope. Clear lines keep the work focused.</p>
       </div>
     </div>
   </div>
