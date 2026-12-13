@@ -7,7 +7,7 @@ description: "RevNook is the fractional sales partner for agencies: strategy, pr
 {% include "sections/client-strip.njk" %}
 {% include "sections/why.njk" %}
 
-<section class="bg-mist">
+<section class="sec-mist">
   <div class="mx-auto max-w-site px-4 sm:px-6 py-16 lg:py-24">
     <h2 class="text-[32px] sm:text-[42px] font-extrabold leading-[1.08] tracking-[-0.02em] max-w-[40rem] [text-wrap:balance]">Everything you need to know, in three stops.</h2>
     <div class="mt-10 grid md:grid-cols-3 gap-5">
@@ -17,7 +17,7 @@ description: "RevNook is the fractional sales partner for agencies: strategy, pr
         { url: "/about/", title: "Who you'll work with", text: "Meet Booker, a former agency co-founder and sales rep who leads every engagement.", dot: "bg-navy" }
       ] %}
       {%- for s in stops %}
-      <a href="{{ s.url }}" class="group flex flex-col rounded-[24px] bg-white p-6 sm:p-7 transition hover:-translate-y-0.5 hover:shadow-[0_20px_40px_-24px_rgba(10,13,63,.45)]">
+      <a href="{{ s.url }}" class="group flex flex-col rounded-[24px] lift-2 p-6 sm:p-7 transition hover:-translate-y-0.5 hover:shadow-[0_20px_40px_-24px_rgba(10,13,63,.45)]">
         <span class="block w-11 h-11 rounded-full {{ s.dot }}"></span>
         <span class="mt-5 text-xl font-extrabold">{{ s.title }}</span>
         <span class="mt-2 text-navy/75 leading-relaxed">{{ s.text }}</span>
@@ -32,7 +32,7 @@ description: "RevNook is the fractional sales partner for agencies: strategy, pr
 {% include "sections/founding.njk" %}
 
 {%- if collections.posts.length %}
-<section class="bg-white">
+<section class="sec-white">
   <div class="mx-auto max-w-site px-4 sm:px-6 py-16 lg:py-24">
     <div class="flex flex-wrap items-end justify-between gap-4">
       <h2 class="text-[32px] sm:text-[42px] font-extrabold leading-[1.08] tracking-[-0.02em]">From the blog</h2>
