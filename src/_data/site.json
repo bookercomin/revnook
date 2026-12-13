@@ -1,6 +1,6 @@
 {
-  "url": "https://bookercomin.github.io/revnook",
-  "pathPrefix": "/revnook/",
+  "url": "https://revnookstagingsite.netlify.app",
+  "pathPrefix": "/",
   "name": "RevNook",
   "legalName": "RevNook Solutions LLC",
   "slogan": "Good agencies deserve to grow.",
