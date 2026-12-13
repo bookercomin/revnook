@@ -1,11 +1,11 @@
-<section id="{{ contactId or 'get-started' }}" class="relative overflow-hidden bg-navy text-white">
-  <div class="dots absolute inset-0 opacity-90" aria-hidden="true"></div>
+<section id="{{ contactId or 'get-started' }}" class="lit overflow-hidden bg-navy text-white">
+  <div class="dots absolute inset-0" aria-hidden="true"></div>
   <div class="relative mx-auto max-w-site px-4 sm:px-6 py-20 lg:py-28 grid lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] gap-10 items-center">
     <div>
       <{{ contactTag or "h2" }} class="text-[38px] sm:text-[52px] font-extrabold leading-[1.04] tracking-[-0.02em] [text-wrap:balance]">A clearer path to <span class="swipe">revenue.</span></{{ contactTag or "h2" }}>
       <p class="mt-5 text-lg text-white/85 max-w-[32rem]">Practical sales strategy and hands-on support for agencies. Start with a conversation about where you are and where you want to go.</p>
     </div>
-    <div class="rounded-[28px] bg-white text-navy p-6 sm:p-8">
+    <div class="rounded-[28px] lift-2 text-navy p-6 sm:p-8">
       {% if site.bookingUrl %}<a id="bookLink" href="{{ site.bookingUrl }}" target="_blank" rel="noopener" class="btn btn-blue w-full text-[17px]">{% else %}<a id="bookLink" href="mailto:{{ site.email }}?subject=Fit%20call%20with%20RevNook" class="btn btn-blue w-full text-[17px]">{% endif %}Let's talk</a>
       <p class="mt-3 text-center text-[14px] text-navy/60">Book a 20-minute fit call</p>
       <div class="mt-6 space-y-3">

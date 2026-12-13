@@ -5,14 +5,14 @@ layout: layouts/base.njk
 {%- set crumb = { url: "/blog/", label: "← The RevNook blog" } -%}
 {%- set meta = "By " + author + " · <time datetime=\"" + (page.date | isoDate) + "\">" + (page.date | readableDate) + "</time> · " + (content | readingTime) -%}
 {% include "partials/pagehead.njk" %}
-<article class="bg-white">
+<article class="sec-white">
   <div class="mx-auto max-w-site px-4 sm:px-6 py-14 lg:py-20 grid lg:grid-cols-[minmax(0,1fr)_300px] gap-12">
     <div class="prose prose-lg prose-revnook max-w-[44rem]">
       {{ content | safe }}
     </div>
     <aside class="lg:pt-2">
       <div class="lg:sticky lg:top-24 space-y-5">
-        <div class="rounded-[24px] bg-mist p-6">
+        <div class="rounded-[24px] lift-1 p-6">
           <div class="flex items-center gap-4">
             <img src="/images/booker-small.jpg" alt="Booker Comin" width="64" height="64" loading="lazy" class="w-16 h-16 rounded-full object-cover object-top">
             <div><p class="font-bold leading-tight">{{ author }}</p><p class="text-[14px] text-navy/65">Founder, RevNook</p></div>
@@ -20,7 +20,7 @@ layout: layouts/base.njk
           <p class="mt-4 text-[15px] leading-relaxed text-navy/75">Former agency co-founder and sales development rep. Now runs sales for agencies as their fractional revenue partner.</p>
           <a href="/about/" class="mt-4 inline-block font-bold text-[15px] underline decoration-sky-brand decoration-2 underline-offset-4">More about Booker</a>
         </div>
-        <div class="rounded-[24px] bg-navy text-white p-6">
+        <div class="rounded-[24px] lift-dark text-white p-6">
           <p class="font-bold text-lg leading-snug">Want help with your agency's sales?</p>
           <p class="mt-2 text-[15px] text-white/80 leading-relaxed">We find the prospects, run the calls and close the deals. You do the work.</p>
           <a href="/contact/" class="btn btn-blue mt-5 w-full">Let's talk</a>
@@ -32,7 +32,7 @@ layout: layouts/base.njk
 {%- set related = [] -%}
 {%- for p in collections.posts -%}{%- if p.url != page.url and related.length < 2 -%}{%- set related = (related.push(p), related) -%}{%- endif -%}{%- endfor -%}
 {%- if related.length %}
-<section class="bg-mist">
+<section class="sec-mist">
   <div class="mx-auto max-w-site px-4 sm:px-6 py-14 lg:py-16">
     <h2 class="text-[28px] sm:text-[34px] font-extrabold tracking-[-0.02em]">Keep reading</h2>
     <div class="mt-8 grid md:grid-cols-2 gap-5">

@@ -12,7 +12,7 @@
   { t: "Sales conversations and closing", d: "We run discovery and pitch calls in your name, negotiate within the pricing you approve, and close." },
   { t: "Weekly optimization", d: "Every week we review results against the numbers that matter (meetings booked, opportunities created and pipeline) and adjust targeting, messaging and timing." }
 ] -%}
-<section id="what" class="bg-white">
+<section id="what" class="sec-white">
   <div class="mx-auto max-w-site px-4 sm:px-6 py-16 lg:py-24">
     <div class="grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] gap-6 items-end">
       <h2 class="text-[32px] sm:text-[42px] font-extrabold leading-[1.08] tracking-[-0.02em] [text-wrap:balance]">Your go-to-market system, built and run.</h2>
@@ -27,7 +27,7 @@
       </div>
       <ul class="grid sm:grid-cols-2 gap-4">
         {%- for s in buildServices %}
-        <li class="rounded-[22px] bg-mist p-5 sm:p-6">
+        <li class="rounded-[22px] lift-1 p-5 sm:p-6">
           <p class="font-bold text-lg leading-snug">{{ s.t }}</p>
           <p class="mt-2 text-[16px] leading-relaxed text-navy/75">{{ s.d }}</p>
         </li>
@@ -43,7 +43,7 @@
       </div>
       <ul class="grid sm:grid-cols-2 gap-4">
         {%- for s in runServices %}
-        <li class="rounded-[22px] {{ 'bg-navy text-white' if loop.last else 'bg-mist' }} p-5 sm:p-6">
+        <li class="rounded-[22px] {{ 'lift-dark text-white' if loop.last else 'lift-1' }} p-5 sm:p-6">
           <p class="font-bold text-lg leading-snug">{{ s.t }}</p>
           <p class="mt-2 text-[16px] leading-relaxed {{ 'text-white/80' if loop.last else 'text-navy/75' }}">{{ s.d }}</p>
         </li>
@@ -51,7 +51,7 @@
       </ul>
     </div>
 
-    <div class="mt-12 rounded-[24px] border border-navy/10 p-6 sm:p-8 grid md:grid-cols-[260px_minmax(0,1fr)] gap-4 md:gap-10">
+    <div class="mt-12 rounded-[24px] lift-1 p-6 sm:p-8 grid md:grid-cols-[260px_minmax(0,1fr)] gap-4 md:gap-10">
       <p class="font-bold text-lg">What's not included</p>
       <div>
         <ul class="grid sm:grid-cols-3 gap-3 text-[16px] text-navy/80">
