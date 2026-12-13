@@ -18,13 +18,6 @@
 <script>
   // Turns on the scroll fade-ins only when JavaScript is running (content stays visible without it).
   document.documentElement.classList.add('js');
-  // Headline test override: add ?h=a or ?h=b to the ad URL to force a headline version.
-  (function () {
-    try {
-      var h = new URLSearchParams(location.search).get('h');
-      if (h === 'a' || h === 'b') document.documentElement.setAttribute('data-headline', h);
-    } catch (e) {}
-  })();
 </script>
 
 <!-- ======================= META PIXEL: START =======================
