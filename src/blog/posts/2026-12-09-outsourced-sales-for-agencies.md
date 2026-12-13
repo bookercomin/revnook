@@ -49,7 +49,7 @@ Not every outsourced sales team works the same way. A few questions to ask befor
 
 **What happens after a deal is signed?** Get clear on the handoff. A good partner closes the deal and hands it to your team, and you take it from there.
 
-**What do you promise?** Be cautious of anyone who guarantees specific revenue numbers. Nobody can honestly promise how a market will respond. What a partner *can* commit to is consistent effort, clear communication and a process you can see.
+**What do you promise?** Be cautious of anyone who guarantees specific revenue numbers. Nobody can honestly promise how a market will respond.
 
 **Who owns the data?** Your CRM, lead lists and results should belong to you, even if the engagement ends.
 
