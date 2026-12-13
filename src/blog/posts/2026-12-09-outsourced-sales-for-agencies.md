@@ -1,6 +1,6 @@
 ---
 title: "Outsourced Sales for Agencies: When It Makes Sense (and When It Doesn't)"
-description: "Thinking about outsourcing your agency's sales? Here's how to tell if you're ready, what a good fractional sales partner actually does, and the red flags to avoid."
+description: "Thinking about outsourcing your agency's sales? How to tell if you're ready, what a good sales partner does, and red flags to avoid."
 date: 2026-12-09
 keywords: ["outsourced sales for agencies", "fractional sales", "agency new business", "agency sales partner"]
 draft: false
@@ -63,4 +63,4 @@ Outsourcing sales makes sense when you have a good offer, room to grow and a pip
 
 If you're weighing it up, start by writing down where your last ten clients came from. If the answer is mostly "me," it might be time for some help.
 
-*Curious whether it fits your agency? See [what RevNook handles](/services/) and [how an engagement works](/how-it-works/), or [book a discovery call](/contact/).*
+*Curious whether it fits your agency? See [what RevNook handles](/services/) and [how an engagement works](/how-it-works/), or [book a 20-minute fit call](/contact/).*

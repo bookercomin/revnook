@@ -1,6 +1,6 @@
 ---
 title: "How to Get Clients for Your Agency Without Relying on Referrals"
-description: "Referrals are great until they dry up. Here's a practical, step-by-step approach to building an outbound pipeline for your agency: who to target, what to say and how to follow up."
+description: "Referrals are great until they dry up. A step-by-step way to build an outbound pipeline for your agency: who to target, what to say, how to follow up."
 date: 2026-12-08
 keywords: ["how to get clients for a marketing agency", "agency outbound prospecting", "agency lead generation", "agency pipeline"]
 draft: false
