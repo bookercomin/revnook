@@ -1,0 +1,60 @@
+# Pages CMS configuration: https://pagescms.org
+# Lets you write and edit blog posts in a browser. Every save commits to GitHub
+# and Netlify publishes the change automatically.
+media:
+  input: src/assets/uploads
+  output: /uploads
+
+content:
+  - name: posts
+    label: Blog posts
+    type: collection
+    path: src/blog/posts
+    filename: "{year}-{month}-{day}-{primary}.md"
+    view:
+      fields: [title, date, draft]
+      sort: [date]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+        description: "Put your main keyword near the start. Aim for under 60 characters."
+      - name: description
+        label: Summary (shown in Google)
+        type: text
+        required: true
+        description: "One or two sentences, about 150 characters. Include your keyword naturally."
+      - name: date
+        label: Publish date
+        type: date
+        required: true
+      - name: keywords
+        label: Keywords
+        type: string
+        list: true
+        description: "The search phrases this post targets, e.g. outsourced sales for agencies."
+      - name: draft
+        label: Draft (hide from the site)
+        type: boolean
+        default: false
+      - name: body
+        label: Post
+        type: rich-text
+
+  - name: faq
+    label: FAQ
+    type: file
+    path: src/_data/faq.json
+    format: json
+    list: true
+    fields:
+      - name: q
+        label: Question
+        type: string
+      - name: a
+        label: Answer
+        type: text

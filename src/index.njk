@@ -1,0 +1,46 @@
+---
+layout: layouts/base.njk
+homeTitle: "RevNook | Fractional Revenue Partner for Agencies"
+description: "RevNook is a fractional sales partner for agencies: sales strategy, prospecting, discovery calls and closing, plus the CRM behind it. Good agencies deserve to grow."
+---
+{% include "sections/hero.njk" %}
+{% include "sections/client-strip.njk" %}
+{% include "sections/why.njk" %}
+
+<section class="bg-mist">
+  <div class="mx-auto max-w-site px-4 sm:px-6 py-16 lg:py-24">
+    <h2 class="text-[32px] sm:text-[42px] font-extrabold leading-[1.08] tracking-[-0.02em] max-w-[40rem] [text-wrap:balance]">Everything you need to know, in three stops.</h2>
+    <div class="mt-10 grid md:grid-cols-3 gap-5">
+      {%- set stops = [
+        { url: "/services/", title: "What we handle", text: "Strategy, prospecting, sales calls, closing and the CRM behind it. Plus what's out of scope, so there are no surprises.", dot: "bg-sky-brand" },
+        { url: "/how-it-works/", title: "How it works", text: "Five phases over your first 90 days, from audit to launch, and an honest look at whether we're a good fit.", dot: "bg-lilac-brand" },
+        { url: "/about/", title: "Who you'll work with", text: "Meet Booker, a former agency co-founder and front-line sales rep, and the team behind him.", dot: "bg-navy" }
+      ] %}
+      {%- for s in stops %}
+      <a href="{{ s.url }}" class="group flex flex-col rounded-[24px] bg-white p-6 sm:p-7 transition hover:-translate-y-0.5 hover:shadow-[0_20px_40px_-24px_rgba(10,13,63,.45)]">
+        <span class="block w-11 h-11 rounded-full {{ s.dot }}"></span>
+        <span class="mt-5 text-xl font-extrabold">{{ s.title }}</span>
+        <span class="mt-2 text-navy/75 leading-relaxed">{{ s.text }}</span>
+        <span class="mt-auto pt-5 inline-flex items-center gap-2 font-bold text-[15px]">Learn more
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </a>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+
+{%- if collections.posts.length %}
+<section class="bg-white">
+  <div class="mx-auto max-w-site px-4 sm:px-6 py-16 lg:py-24">
+    <div class="flex flex-wrap items-end justify-between gap-4">
+      <h2 class="text-[32px] sm:text-[42px] font-extrabold leading-[1.08] tracking-[-0.02em]">From the blog</h2>
+      <a href="/blog/" class="btn btn-navy">All posts</a>
+    </div>
+    <div class="mt-10 grid md:grid-cols-2 lg:grid-cols-3 gap-5">
+      {%- for post in collections.posts | limit(3) %}{% include "partials/post-card.njk" %}{% endfor %}
+    </div>
+  </div>
+</section>
+{%- endif %}
+
+{% include "sections/contact.njk" %}

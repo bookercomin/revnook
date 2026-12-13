@@ -1,0 +1,26 @@
+<footer class="bg-navy text-white border-t border-white/10">
+  <div class="mx-auto max-w-site px-4 sm:px-6 py-12 grid gap-10 md:grid-cols-[minmax(0,1.2fr)_repeat(2,minmax(0,1fr))]">
+    <div>
+      <a href="/" aria-label="RevNook home"><img src="/images/logo-white.png" alt="RevNook" width="640" height="92" loading="lazy" class="h-7 w-auto"></a>
+      <p class="mt-4 text-[15px] text-white/70 max-w-[22rem]">Fractional revenue partner for agencies. Good agencies deserve to grow.</p>
+    </div>
+    <nav aria-label="Footer">
+      <p class="font-bold">Company</p>
+      <ul class="mt-3 space-y-2 text-[15px] text-white/75">
+        {%- for item in nav %}<li><a class="hover:text-sky-brand" href="{{ item.url }}">{{ item.label }}</a></li>{% endfor %}
+        <li><a class="hover:text-sky-brand" href="/contact/">Contact</a></li>
+      </ul>
+    </nav>
+    <div>
+      <p class="font-bold">Get in touch</p>
+      <ul class="mt-3 space-y-2 text-[15px] text-white/75">
+        <li><a class="hover:text-sky-brand" href="mailto:{{ site.email }}">{{ site.email }}</a></li>
+        <li><a class="hover:text-sky-brand whitespace-nowrap" href="tel:{{ site.phoneE164 }}">{{ site.phone }}</a></li>
+        <li><a class="hover:text-sky-brand" href="{{ site.linkedin }}" rel="noopener">Booker on LinkedIn</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="border-t border-white/10">
+    <p class="mx-auto max-w-site px-4 sm:px-6 py-5 text-[14px] text-white/55">© {{ "now" | year }} RevNook Solutions LLC · Utah County, Utah</p>
+  </div>
+</footer>

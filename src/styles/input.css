@@ -36,3 +36,10 @@ body{margin:0;background:#fff;color:#0A0D3F;overflow-x:clip}
 details[open] .chev{transform:rotate(45deg)}
 .chev{transition:transform .2s}
 summary::-webkit-details-marker{display:none}
+
+/* Blog post typography */
+.prose-revnook{--tw-prose-body:rgba(10,13,63,.82);--tw-prose-headings:#0A0D3F;--tw-prose-links:#0A0D3F;--tw-prose-bold:#0A0D3F;--tw-prose-bullets:#C572FF;--tw-prose-counters:#0A0D3F;--tw-prose-quotes:#0A0D3F;--tw-prose-quote-borders:#2FD3FF;--tw-prose-hr:rgba(10,13,63,.12)}
+.prose-revnook h2{font-weight:800;letter-spacing:-.02em}
+.prose-revnook h3{font-weight:700}
+.prose-revnook a{text-decoration-color:#2FD3FF;text-decoration-thickness:2px;text-underline-offset:4px;font-weight:600}
+.prose-revnook a:hover{color:#16386b}

@@ -1,0 +1,7 @@
+[
+  { "label": "Services", "url": "/services/" },
+  { "label": "How it works", "url": "/how-it-works/" },
+  { "label": "About", "url": "/about/" },
+  { "label": "Blog", "url": "/blog/" },
+  { "label": "FAQ", "url": "/faq/" }
+]
