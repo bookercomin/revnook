@@ -1,7 +1,12 @@
+import { HtmlBasePlugin } from "@11ty/eleventy";
 import { feedPlugin } from "@11ty/eleventy-plugin-rss";
 import site from "./src/_data/site.json" with { type: "json" };
 
 export default function (eleventyConfig) {
+  // Rewrites links like /about/ to /revnook/about/ when the site lives in a subfolder
+  // (GitHub Pages project sites). Set "pathPrefix" in src/_data/site.json to "/" on a custom domain.
+  eleventyConfig.addPlugin(HtmlBasePlugin);
+
   eleventyConfig.addPassthroughCopy({ "src/assets/images": "images" });
   eleventyConfig.addPassthroughCopy({ "src/assets/fonts": "fonts" });
   eleventyConfig.addPassthroughCopy({ "src/assets/uploads": "uploads" });
@@ -40,6 +45,7 @@ export default function (eleventyConfig) {
   });
 
   return {
+    pathPrefix: site.pathPrefix || "/",
     dir: { input: "src", includes: "_includes", data: "_data", output: "_site" },
     markdownTemplateEngine: "njk",
     htmlTemplateEngine: "njk",

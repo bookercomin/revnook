@@ -16,6 +16,14 @@ Multi-page site with a blog, built with [Eleventy](https://www.11ty.dev/) and Ta
 
 Shared pieces (hero, process, fit section, bio, contact band, footer) are in `src/_includes/sections/`. Change one there and it updates on every page that uses it.
 
+## Hosting on GitHub Pages
+
+The site builds and publishes itself through GitHub Actions (`.github/workflows/deploy.yml`) on every change to `main`.
+
+- **One-time setup:** repo **Settings → Pages → Build and deployment → Source: GitHub Actions**. (The default "Deploy from a branch" option uses Jekyll, which can't build this site.)
+- **Address:** https://bookercomin.github.io/revnook/
+- **When you add a custom domain:** in `src/_data/site.json`, set `url` to your domain (e.g. `https://getrevnook.com`) and `pathPrefix` to `"/"`. Then add the domain under Settings → Pages → Custom domain.
+
 ## Replacing your current site on GitHub (one time)
 
 This project needs a build step, so it replaces the old files rather than sitting next to them.
