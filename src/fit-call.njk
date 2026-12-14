@@ -3,8 +3,8 @@ layout: layouts/landing.njk
 permalink: /fit-call/
 robots: "noindex"
 eleventyExcludeFromCollections: true
-title: "Book a 20-minute fit call | RevNook"
-description: "RevNook is the fractional sales team for agencies. We prospect, pitch and close under your agency's name. Book a 20-minute fit call."
+title: "Get your free sales audit | RevNook"
+description: "RevNook is the fractional sales team for agencies. We build your sales system, then dial, set and close under your agency's name. Get your free sales audit."
 
 # =====================================================================
 #  TEST SETTINGS: change these to run ad tests. Nothing else to touch.
@@ -19,8 +19,8 @@ headlineA: 'Your next client shouldn’t depend on <span class="swipe">a referra
 headlineB: 'Keep doing the work. We’ll handle <span class="swipe">the selling.</span>'
 
 # BUTTON TEXT (used on every booking button, including the sticky mobile bar)
-buttonText: "Book a 20-min fit call"
-stickyText: "Book a call"
+buttonText: "Get your free sales audit"
+stickyText: "Get your free sales audit"
 
 # OFFER DISPLAY
 # true  = show the prices below
@@ -32,11 +32,9 @@ monthlyPrice: "3,500"
 commissionLine: "Plus 10% of the revenue you collect from deals we close, for the first 6 months of each deal."
 # Founding spot counts live in src/_data/site.json (foundingSpotsOpen / foundingSpotsTotal).
 
-# BOOKING CALENDAR
-# Paste your Google Calendar booking page link here. In Google Calendar:
-# open your appointment schedule → Share → Website embed → copy the link
-# inside src="..." (it ends in ?gv=true).
-calendarUrl: ""
+# INTEREST FORM
+# The free sales audit button uses "interestFormUrl" in src/_data/site.json,
+# the same link as the rest of the site.
 # =====================================================================
 ---
 
@@ -90,7 +88,7 @@ calendarUrl: ""
       </li>
       {%- endfor %}
     </ol>
-    <p class="fade mt-8 text-[17px] leading-relaxed text-navy/80">Outreach goes out from your domain, calls happen under your name, and you approve every message first.</p>
+    <p class="fade mt-8 text-[17px] leading-relaxed text-navy/80">Emails go out from your domains, calls are placed from our lines under your agency’s name, and you approve every message and script first.</p>
   </div>
 </section>
 
@@ -110,8 +108,7 @@ calendarUrl: ""
       <div class="fade rounded-[22px] lift-2 p-5">
         <p class="font-bold text-lg">Probably not if</p>
         <ul class="mt-3 space-y-2.5 text-[16px] leading-snug text-navy/80">
-          <li class="flex gap-3"><span class="mt-[7px] w-2 h-2 rounded-full bg-lilac-brand shrink-0"></span>You need marketing, ads or a website</li>
-          <li class="flex gap-3"><span class="mt-[7px] w-2 h-2 rounded-full bg-lilac-brand shrink-0"></span>You want overnight growth or guaranteed numbers</li>
+          <li class="flex gap-3"><span class="mt-[7px] w-2 h-2 rounded-full bg-lilac-brand shrink-0"></span>You need marketing, ads, social media, content, or a new website</li>
           <li class="flex gap-3"><span class="mt-[7px] w-2 h-2 rounded-full bg-lilac-brand shrink-0"></span>Your team can't take on new work right now</li>
         </ul>
       </div>
@@ -149,44 +146,40 @@ calendarUrl: ""
   </div>
 </section>
 
-<!-- 4. BOOK A CALL ====================================================== -->
+<!-- 4. FREE SALES AUDIT ====================================================== -->
 <section id="book" class="sec-white text-navy scroll-mt-4">
   <div class="mx-auto max-w-[720px] px-5 sm:px-8 pt-16 pb-12 sm:pt-20">
     <div class="fade flex items-center gap-4">
       <img src="/images/booker-small.jpg" alt="Booker Comin, founder of RevNook" width="72" height="72" loading="lazy" class="w-[72px] h-[72px] rounded-full object-cover object-top ring-4 ring-sky-brand">
-      <h2 class="text-[26px] sm:text-[34px] font-extrabold leading-[1.15] tracking-[-0.02em]">Hi, I’m Booker. Let’s see if we’re a fit.</h2>
+      <h2 class="text-[26px] sm:text-[34px] font-extrabold leading-[1.15] tracking-[-0.02em]">Hi, I’m Booker. Let’s start with a free sales audit.</h2>
     </div>
-    <p class="fade mt-4 text-[16px] leading-relaxed text-navy/75">Pick a time below. In 20 minutes we’ll learn how you win clients today, see whether we’re a fit, and you’ll leave knowing the next step either way.</p>
+    <p class="fade mt-4 text-[16px] leading-relaxed text-navy/75">We’ll learn how new business works at your agency today and send you a written report with our recommendations. It’s free and yours to keep, whether or not we work together.</p>
 
-    <div class="fade mt-8 overflow-hidden rounded-[22px] lift-2">
-      {%- if calendarUrl %}
-      <iframe id="calendar" src="{{ calendarUrl }}" title="Book a 20-minute fit call with Booker" class="block w-full h-[720px] sm:h-[680px]" style="border:0" loading="lazy"></iframe>
-      {%- else %}
-      <div class="flex min-h-[320px] flex-col items-center justify-center gap-3 bg-mist p-8 text-center">
-        <p class="text-lg font-bold">Booking calendar goes here</p>
-        <p class="max-w-[26rem] text-[15px] text-navy/70">Paste your Google Calendar booking link into <code>calendarUrl</code> at the top of <code>src/fit-call.njk</code>.</p>
-      </div>
-      {%- endif %}
-    </div>
+    <ol class="fade mt-8 grid sm:grid-cols-2 gap-3">
+      {%- for st in ["Fill out a short interest form", "We book your audit call", "You get a written findings report", "We walk you through it"] %}
+      <li class="flex items-center gap-3 rounded-[18px] lift-1 px-4 py-3.5"><span class="inline-flex w-8 h-8 shrink-0 items-center justify-center rounded-full bg-navy text-white font-extrabold text-[14px]">{{ loop.index }}</span><span class="font-semibold leading-snug">{{ st }}</span></li>
+      {%- endfor %}
+    </ol>
+    <a href="{{ cta.url }}"{% if cta.isForm %} target="_blank" rel="noopener"{% endif %} data-audit class="fade btn btn-blue mt-8 w-full text-[17px] !min-h-[56px]">{{ buttonText }}</a>
   </div>
 
   <footer class="footer-deep text-white">
     <div class="mx-auto max-w-[720px] px-5 sm:px-8 pt-10 pb-28 sm:pb-12">
       <img src="/images/logo-white.png" alt="RevNook" width="640" height="92" loading="lazy" class="h-7 w-auto">
       <p class="mt-4 text-[16px] font-semibold">Good agencies deserve to grow.</p>
-      <p class="mt-1 text-[15px] text-white/70 select-all">booker@revnook.com</p>
+      <p class="mt-1 text-[15px] text-white/70 select-all">{{ site.email }}</p>
     </div>
   </footer>
 </section>
 
-<!-- STICKY MOBILE BUTTON (hidden on larger screens and once the calendar is on screen) -->
+<!-- STICKY MOBILE BUTTON (hidden on larger screens and once the audit section is on screen) -->
 <div id="stickyCta" class="sticky-cta fixed inset-x-0 bottom-0 z-50 sm:hidden bg-navy/95 backdrop-blur border-t border-white/10 px-4 pt-3" style="padding-bottom:max(12px, env(safe-area-inset-bottom))">
   <a href="#book" data-book class="btn btn-blue w-full !min-h-[52px] text-[17px]">{{ stickyText }}</a>
 </div>
 
 <script>
 (function () {
-  // Smooth scroll to the calendar from every booking button.
+  // Smooth scroll to the free sales audit section from the hero and sticky buttons.
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   document.querySelectorAll('[data-book]').forEach(function (a) {
     a.addEventListener('click', function (e) {
@@ -221,30 +214,13 @@ calendarUrl: ""
     ctaObs.observe(book); ctaObs.observe(hero);
   }
 
-  // ==================== META "SCHEDULE" EVENT ====================
-  // Fire this when a booking is COMPLETED:
-  //
-  //   if (window.fbq) fbq('track', 'Schedule');
-  //
-  // Google Calendar booking pages don't tell the page when someone
-  // finishes booking, so this line can't run automatically here.
-  // Recommended: send "Schedule" from outside the page with Zapier or
-  // Make (trigger: new event on your booking calendar → action: Meta
-  // Conversions API "Schedule"). If you later switch to Calendly or
-  // Cal.com, listen for their "booking completed" message and call the
-  // line above.
-  //
-  // Meanwhile, this records when someone starts using the calendar
-  // (a useful signal of intent, not a confirmed booking):
-  var cal = document.getElementById('calendar'), sentInteract = false;
-  if (cal) {
-    window.addEventListener('blur', function () {
-      if (!sentInteract && document.activeElement === cal) {
-        sentInteract = true;
-        if (window.fbq) fbq('trackCustom', 'CalendarInteract');
-      }
-    });
-  }
-  // ===============================================================
+  // ==================== META "LEAD" EVENT ====================
+  // The audit button opens your interest form. Record the click once the
+  // Pixel is installed. Fire the real "Lead" event from your form tool's
+  // thank-you page (or via Zapier/Make) when a form is actually submitted.
+  document.querySelectorAll('[data-audit]').forEach(function (a) {
+    a.addEventListener('click', function () { if (window.fbq) fbq('trackCustom', 'AuditFormClick'); });
+  });
+  // ============================================================
 })();
 </script>

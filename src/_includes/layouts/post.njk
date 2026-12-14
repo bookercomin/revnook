@@ -22,8 +22,8 @@ layout: layouts/base.njk
         </div>
         <div class="rounded-[24px] lift-dark text-white p-6">
           <p class="font-bold text-lg leading-snug">Want help with your agency's sales?</p>
-          <p class="mt-2 text-[15px] text-white/80 leading-relaxed">We find the prospects, run the calls and close the deals. You do the work.</p>
-          <a href="/contact/" class="btn btn-blue mt-5 w-full">Let's talk</a>
+          <p class="mt-2 text-[15px] text-white/80 leading-relaxed">We build your sales system, run cold email and cold calling, and close. You do the work.</p>
+          <a href="{{ cta.url }}"{% if cta.isForm %} target="_blank" rel="noopener"{% endif %} class="btn btn-blue mt-5 w-full">{{ cta.label }}</a>
         </div>
       </div>
     </aside>

@@ -49,8 +49,6 @@ Not every outsourced sales team works the same way. A few questions to ask befor
 
 **What happens after a deal is signed?** Get clear on the handoff. A good partner closes the deal and hands it to your team, and you take it from there.
 
-**What do you promise?** Be cautious of anyone who guarantees specific revenue numbers. Nobody can honestly promise how a market will respond.
-
 **Who owns the data?** Your CRM, lead lists and results should belong to you, even if the engagement ends.
 
 ## What the first few months usually look like
@@ -63,4 +61,4 @@ Outsourcing sales makes sense when you have a good offer, room to grow and a pip
 
 If you're weighing it up, start by writing down where your last ten clients came from. If the answer is mostly "me," it might be time for some help.
 
-*Curious whether it fits your agency? See [what RevNook handles](/services/) and [how an engagement works](/how-it-works/), or [book a 20-minute fit call](/contact/).*
+*Curious whether it fits your agency? See [what RevNook handles](/services/) and [how an engagement works](/how-it-works/), or [get your free sales audit](/contact/).*
