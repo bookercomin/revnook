@@ -37,7 +37,6 @@ Outsourcing sales isn't the right next step for every agency. Hold off if:
 
 - **You're still figuring out what you sell.** If your services or pricing change month to month, nail that down first.
 - **You need marketing more than sales.** If nobody knows who you are and you have no portfolio to point to, start with building credibility.
-- **You're looking for overnight results.** Outbound sales takes time to build momentum. If you need revenue next week, a new sales process won't get you there.
 
 ## How to choose the right sales partner
 
