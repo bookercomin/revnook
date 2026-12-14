@@ -1,42 +1,50 @@
 [
   {
+    "q": "What’s the free sales audit?",
+    "a": "We interview you about how new business works at your agency today, then send a written findings report with our recommendations. It’s free and yours to keep whether or not you work with us."
+  },
+  {
     "q": "Do you do marketing, ads or websites?",
-    "a": "We don’t run paid ads, build websites or do general marketing. Our focus is sales: building your outbound system, running the outreach and sales conversations, and closing. The one exception is founder-led content on LinkedIn, which we include because it makes your outreach more credible."
+    "a": "No. We focus on sales: building your sales system, running cold email and cold calling, and closing. We don’t do LinkedIn outreach, social media, content, ads, or websites."
   },
   {
     "q": "How soon will we see results?",
-    "a": "Outbound sales takes time to build momentum. Outreach typically goes live around week 4, and we ask you to give it the full 90 days before judging results."
+    "a": "Build takes about three weeks, and outreach goes live around week 4. Outbound builds momentum over time, so we ask for the full 90 days."
   },
   {
     "q": "How is RevNook priced?",
-    "a": "In three parts: a one-time setup fee (the Audit, Strategy and Build phases), a monthly fee for outreach, discovery calls and your pipeline, and a share of the revenue from deals we close. Pricing depends on your agency’s size and goals, so get in touch and we’ll walk you through it on a fit call."
+    "a": "A one-time setup fee at signing for the Build, a monthly fee that starts when outbound goes live, and a share of the first 6 months of revenue from deals we close. Pricing depends on your agency’s size; we’ll walk you through it after your free audit."
   },
   {
     "q": "How long is the commitment?",
-    "a": "90 days minimum, starting on your start date. After that it’s month to month, and either side can end it with 30 days’ written notice. Email counts."
+    "a": "90 days from signing, then month to month with 30 days’ written notice. Email counts."
   },
   {
     "q": "What do we pay for separately?",
-    "a": "Your own tools, software, mailboxes, domains and user seats. You pay for those directly, so they stay yours, and we’ll always tell you before any cost comes up."
+    "a": "Your own tools, like data, email sending, domains, mailboxes, and your CRM. They’re in your name, so they stay yours. We agree on the budget together, and we cover the phone lines and dialer."
   },
   {
     "q": "Will prospects know you’re an outside team?",
-    "a": "We operate as part of your agency. Outreach goes out from your domain and calls are taken under your agency’s name, using messaging you’ve approved."
+    "a": "We operate as part of your agency. Emails go out from your domains, and calls are made under your agency’s name, using messaging you’ve approved."
   },
   {
     "q": "What do you need from us to get started?",
-    "a": "A short intake form (about 20 to 30 minutes), user access to the tools we’ll work in, and a 20-minute kickoff call. We never ask you to share passwords: you invite us as a user instead."
+    "a": "A short onboarding form, user access to your tools, and a 20-minute kickoff call. You never share passwords; you invite us as a user."
   },
   {
     "q": "What happens after a deal is signed?",
-    "a": "We hand it to your team. You deliver the work and manage the client relationship from there, and we keep filling the pipeline."
+    "a": "We hand it to your team. You deliver the work and manage the client relationship from there, and we keep the pipeline moving."
   },
   {
     "q": "Who will we be working with?",
-    "a": "Booker leads every engagement and is your main point of contact. As RevNook grows, sales development reps and closers will support the work, and Booker stays accountable for it."
+    "a": "Booker and the RevNook team. Booker leads every engagement and is personally accountable for it."
   },
   {
     "q": "Do we own what you build?",
     "a": "Yes. Your accounts, CRM data, lead lists and results are yours, along with the messaging and pipeline we create specifically for you."
+  },
+  {
+    "q": "What if we want to build our own sales team later?",
+    "a": "Great, that’s the goal. You already own the system, and we’ll train your new hires on it before we hand it over."
   }
 ]

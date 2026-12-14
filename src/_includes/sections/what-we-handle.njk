@@ -1,3 +1,4 @@
+{%- set foundation = { t: "Your sales foundation", d: "Your ideal client profile, buyer personas, positioning, proof points, call scripts, objection handling and sales materials: everything your outreach and sales calls are built on." } -%}
 {%- set buildServices = [
   { t: "TAM mapping and ICP segmentation", d: "We map every company you could sell to (your total addressable market), then sort them by how well they fit your ideal client profile, so outreach goes to the best-fit accounts first." },
   { t: "Buying-signal detection", d: "We watch for signs a company may be ready to buy, like new funding, hiring for marketing roles, leadership changes or new locations, and put those accounts at the front of the line." },
@@ -7,25 +8,28 @@
   { t: "AI reply routing and sales handoff", d: "Replies are sorted by intent automatically, interested prospects move quickly to a sales conversation, and signed deals hand off cleanly to your team." }
 ] -%}
 {%- set runServices = [
-  { t: "Cold email and LinkedIn outbound", d: "Personalized outreach from your domain and your LinkedIn, written in your voice and approved by you before anything goes out." },
-  { t: "Founder-led content and trust layer", d: "Content in your voice on LinkedIn, plus the proof points prospects look for, like case studies and a strong profile, so they know who you are before the first call." },
-  { t: "Sales conversations and closing", d: "We run discovery and pitch calls in your name, negotiate within the pricing you approve, and close." },
-  { t: "Weekly optimization", d: "Every week we review results against the numbers that matter (meetings booked, opportunities created and pipeline) and adjust targeting, messaging and timing." }
+  { t: "Cold email and cold calling", d: "Personalized emails from your domains and calls from our lines under your agency's name, all approved by you first." },
+  { t: "Sales conversations and closing", d: "We run discovery and pitch calls in your name, negotiate within the pricing you approve, and close. You're welcome to join or co-lead the first few closing calls." },
+  { t: "Continuous optimization", d: "We track meetings, opportunities and pipeline, and keep improving targeting, messaging and timing. We review it together in your check-ins and monthly review." }
 ] -%}
 <section id="what" class="sec-white">
   <div class="mx-auto max-w-site px-4 sm:px-6 py-16 lg:py-24">
     <div class="grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] gap-6 items-end">
       <h2 class="text-[32px] sm:text-[42px] font-extrabold leading-[1.08] tracking-[-0.02em] [text-wrap:balance]">Your go-to-market system, built and run.</h2>
-      <p class="text-[17px] leading-relaxed text-navy/75">We don't just hand you a plan. In your first month we build your agency's full go-to-market (GTM) system: the data, the sending infrastructure and the AI-powered automations behind it. Then we run it and do the selling.</p>
+      <p class="text-[17px] leading-relaxed text-navy/75">We don't just hand you a plan. In weeks 1 to 3 we build your agency's full go-to-market (GTM) system on your own accounts: the sales foundation, the data, the sending infrastructure and the AI-assisted automations behind it. From week 4, we run it and do the selling.</p>
     </div>
 
     <div class="mt-12 grid lg:grid-cols-[260px_minmax(0,1fr)] gap-6 lg:gap-10">
       <div>
-        <span class="inline-flex rounded-full bg-sky-brand/25 px-3 py-1 text-[13px] font-bold">Build · Month one</span>
+        <span class="inline-flex rounded-full bg-sky-brand/25 px-3 py-1 text-[13px] font-bold">Build · Weeks 1 to 3</span>
         <h3 class="mt-4 text-2xl font-extrabold leading-tight">We build your sales system.</h3>
-        <p class="mt-3 text-navy/75 leading-relaxed">During the Audit, Strategy and Build phases, we set up everything your outbound needs to run.</p>
+        <p class="mt-3 text-navy/75 leading-relaxed">Before anything goes out, we set up everything your outbound needs to run, on your accounts and in your name.</p>
       </div>
       <ul class="grid sm:grid-cols-2 gap-4">
+        <li class="sm:col-span-2 rounded-[22px] lift-dark text-white p-5 sm:p-6">
+          <p class="font-bold text-lg leading-snug">{{ foundation.t }}</p>
+          <p class="mt-2 text-[16px] leading-relaxed text-white/80">{{ foundation.d }}</p>
+        </li>
         {%- for s in buildServices %}
         <li class="rounded-[22px] lift-1 p-5 sm:p-6">
           <p class="font-bold text-lg leading-snug">{{ s.t }}</p>
@@ -37,13 +41,13 @@
 
     <div class="mt-12 grid lg:grid-cols-[260px_minmax(0,1fr)] gap-6 lg:gap-10">
       <div>
-        <span class="inline-flex rounded-full bg-lilac-brand/30 px-3 py-1 text-[13px] font-bold">Run · Every month</span>
+        <span class="inline-flex rounded-full bg-lilac-brand/30 px-3 py-1 text-[13px] font-bold">Run · Week 4 on</span>
         <h3 class="mt-4 text-2xl font-extrabold leading-tight">We run it and do the selling.</h3>
-        <p class="mt-3 text-navy/75 leading-relaxed">From Launch on, we run the system, do the selling and keep improving it.</p>
+        <p class="mt-3 text-navy/75 leading-relaxed">Cold email and cold calling go live. We set meetings, run the sales calls, close new clients and keep improving.</p>
       </div>
       <ul class="grid sm:grid-cols-2 gap-4">
         {%- for s in runServices %}
-        <li class="rounded-[22px] {{ 'lift-dark text-white' if loop.last else 'lift-1' }} p-5 sm:p-6">
+        <li class="rounded-[22px] {{ 'sm:col-span-2 lift-dark text-white' if loop.last else 'lift-1' }} p-5 sm:p-6">
           <p class="font-bold text-lg leading-snug">{{ s.t }}</p>
           <p class="mt-2 text-[16px] leading-relaxed {{ 'text-white/80' if loop.last else 'text-navy/75' }}">{{ s.d }}</p>
         </li>
@@ -54,10 +58,10 @@
     <div class="mt-12 rounded-[24px] lift-1 p-6 sm:p-8 grid md:grid-cols-[260px_minmax(0,1fr)] gap-4 md:gap-10">
       <p class="font-bold text-lg">What's not included</p>
       <div>
-        <ul class="grid sm:grid-cols-3 gap-3 text-[16px] text-navy/80">
-          <li class="flex gap-3"><span class="mt-[9px] w-2 h-2 rounded-full bg-lilac-brand shrink-0"></span>Paid ads or general marketing for your agency</li>
-          <li class="flex gap-3"><span class="mt-[9px] w-2 h-2 rounded-full bg-lilac-brand shrink-0"></span>Website work</li>
-          <li class="flex gap-3"><span class="mt-[9px] w-2 h-2 rounded-full bg-lilac-brand shrink-0"></span>Delivering the client work we sell for you</li>
+        <ul class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3 text-[16px] text-navy/80">
+          {%- for x in ["LinkedIn outreach", "Social media and content creation", "Paid ads or general marketing", "Website work", "Recruiting or hiring", "Delivering the client work we sell"] %}
+          <li class="flex gap-3"><span class="mt-[9px] w-2 h-2 rounded-full bg-lilac-brand shrink-0"></span>{{ x }}</li>
+          {%- endfor %}
         </ul>
         <p class="mt-4 text-[15px] text-navy/60 leading-relaxed">If it isn't listed above, it's outside our scope. Clear lines keep the work focused.</p>
       </div>

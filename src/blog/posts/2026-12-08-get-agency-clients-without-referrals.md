@@ -45,7 +45,7 @@ Keep it short enough to read on a phone. If it scrolls, it's too long.
 
 ## 4. Follow up (more than you think you should)
 
-Most replies don't come from the first message. People are busy, emails get buried, and timing matters. Plan a sequence of several touches over a few weeks, mixing channels where it makes sense: email, a LinkedIn connection, a phone call.
+Most replies don't come from the first message. People are busy, emails get buried, and timing matters. Plan a sequence of several touches over a few weeks, mixing email and phone calls where it makes sense.
 
 Each follow-up should add something: a new angle, a useful resource, a relevant result you've gotten for a similar client. "Just bumping this to the top of your inbox" gives them no reason to reply.
 

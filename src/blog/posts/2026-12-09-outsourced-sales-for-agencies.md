@@ -37,7 +37,6 @@ Outsourcing sales isn't the right next step for every agency. Hold off if:
 
 - **You're still figuring out what you sell.** If your services or pricing change month to month, nail that down first.
 - **You need marketing more than sales.** If nobody knows who you are and you have no portfolio to point to, start with building credibility.
-- **You're looking for overnight results.** Outbound sales takes time to build momentum. If you need revenue next week, a new sales process won't get you there.
 
 ## How to choose the right sales partner
 
@@ -48,8 +47,6 @@ Not every outsourced sales team works the same way. A few questions to ask befor
 **Do I approve the messaging?** You should see and sign off on what goes out before it goes out. Your reputation is on the line with every email.
 
 **What happens after a deal is signed?** Get clear on the handoff. A good partner closes the deal and hands it to your team, and you take it from there.
-
-**What do you promise?** Be cautious of anyone who guarantees specific revenue numbers. Nobody can honestly promise how a market will respond.
 
 **Who owns the data?** Your CRM, lead lists and results should belong to you, even if the engagement ends.
 
@@ -63,4 +60,4 @@ Outsourcing sales makes sense when you have a good offer, room to grow and a pip
 
 If you're weighing it up, start by writing down where your last ten clients came from. If the answer is mostly "me," it might be time for some help.
 
-*Curious whether it fits your agency? See [what RevNook handles](/services/) and [how an engagement works](/how-it-works/), or [book a 20-minute fit call](/contact/).*
+*Curious whether it fits your agency? See [what RevNook handles](/services/) and [how an engagement works](/how-it-works/), or [get your free sales audit](/contact/).*

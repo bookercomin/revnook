@@ -1,0 +1,24 @@
+<section id="own" class="sec-mist">
+  <div class="mx-auto max-w-site px-4 sm:px-6 py-16 lg:py-20">
+    <div class="grid lg:grid-cols-[minmax(0,.9fr)_minmax(0,1.1fr)] gap-8 lg:gap-14 items-start">
+      <div>
+        <h2 class="text-[32px] sm:text-[42px] font-extrabold leading-[1.08] tracking-[-0.02em] [text-wrap:balance]">You own the system.</h2>
+        <p class="mt-4 text-[17px] leading-relaxed text-navy/75">Everything we build is yours: your accounts, your tools, your data and your playbook.</p>
+      </div>
+      <ul class="grid sm:grid-cols-2 gap-4">
+        {%- set owns = [
+          { t: "Built in your name", d: "The whole system is set up on your accounts and in your agency's name." },
+          { t: "Your tools, your budget", d: "You pay for your tools directly, and we agree on the budget together during Build." },
+          { t: "Calling is on us", d: "We cover the phone lines and dialer for cold calling." },
+          { t: "Ready for your own team", d: "If you ever build your own sales team, you keep everything, and we train your new hires on the system." }
+        ] %}
+        {%- for o in owns %}
+        <li class="rounded-[22px] lift-1 p-5 sm:p-6">
+          <p class="font-bold text-lg leading-snug">{{ o.t }}</p>
+          <p class="mt-2 text-[16px] leading-relaxed text-navy/75">{{ o.d }}</p>
+        </li>
+        {%- endfor %}
+      </ul>
+    </div>
+  </div>
+</section>

@@ -3,8 +3,8 @@ layout: layouts/landing.njk
 permalink: /fit-call/
 robots: "noindex"
 eleventyExcludeFromCollections: true
-title: "Book a 20-minute fit call | RevNook"
-description: "RevNook is the fractional sales team for agencies. We prospect, pitch and close under your agency's name. Book a 20-minute fit call."
+title: "RevNook | Fractional Sales Team for Agencies"
+description: "RevNook builds your agency's sales system, then dials, sets, and closes new clients for you. Start with a free Sales Snapshot."
 
 # =====================================================================
 #  TEST SETTINGS: change these to run ad tests. Nothing else to touch.
@@ -15,28 +15,16 @@ description: "RevNook is the fractional sales team for agencies. We prospect, pi
 # To test both, point one ad at /fit-call/?h=a and another at /fit-call/?h=b.
 # Wrap the highlighted words in <span class="swipe">...</span>
 headlineDefault: "a"
-headlineA: 'Your next client shouldn’t depend on <span class="swipe">a referral.</span>'
-headlineB: 'Keep doing the work. We’ll handle <span class="swipe">the selling.</span>'
+headlineA: 'Good agencies deserve to <span class="swipe">grow.</span>'
+headlineB: 'Your next client shouldn’t depend on <span class="swipe">a referral.</span>'
 
-# BUTTON TEXT (used on every booking button, including the sticky mobile bar)
-buttonText: "Book a 20-min fit call"
-stickyText: "Book a call"
+# BUTTON TEXT (main Snapshot buttons, including the sticky mobile bar)
+buttonText: "Get your free Sales Snapshot"
+stickyText: "Get your free Sales Snapshot"
 
-# OFFER DISPLAY
-# true  = show the prices below
-# false = show "Founding partner rate: setup fee waived for our first 3 agencies. Ask on the call." instead
-showPrice: true
-# Monthly price shown on this page (Tier 1, number only, no $ sign)
-monthlyPrice: "3,500"
-# Commission wording matches the client agreement. Change only if the agreement changes.
-commissionLine: "Plus 10% of the revenue you collect from deals we close, for the first 6 months of each deal."
-# Founding spot counts live in src/_data/site.json (foundingSpotsOpen / foundingSpotsTotal).
-
-# BOOKING CALENDAR
-# Paste your Google Calendar booking page link here. In Google Calendar:
-# open your appointment schedule → Share → Website embed → copy the link
-# inside src="..." (it ends in ?gv=true).
-calendarUrl: ""
+# SALES SNAPSHOT LINK
+# Every Snapshot button uses "snapshotFormUrl" in src/_data/site.json and
+# opens it in a new tab. Founding spot counts are in site.json too.
 # =====================================================================
 ---
 
@@ -67,30 +55,61 @@ calendarUrl: ""
         } catch (e) {}
       })();
     </script>
-    <p class="mt-6 text-[18px] sm:text-xl leading-relaxed text-white/85 max-w-[34rem]">We’re the fractional sales team for agencies. We prospect, pitch, and close, so you can focus on the work.</p>
-    <a href="#book" id="heroCta" data-book class="btn btn-blue mt-9 w-full sm:w-auto text-[17px] !min-h-[56px] !px-7">{{ buttonText }}</a>
-    <p class="mt-4 text-[15px] text-white/60">For marketing, content, PR and ad agencies.</p>
+    <p class="mt-6 text-[18px] sm:text-xl leading-relaxed text-white/85 max-w-[34rem]">We build your agency’s sales system, then dial, set, and close new clients under your name, and hand them to your team.</p>
+    <div class="mt-9 flex flex-col sm:flex-row gap-3">
+      <a href="{{ snapshot.url }}"{{ snapshot.attrs | safe }} data-snap id="heroCta" class="btn btn-blue w-full sm:w-auto text-[17px] !min-h-[56px] !px-7">{{ buttonText }}</a>
+      <a href="/how-it-works/" class="btn btn-ghost w-full sm:w-auto text-[17px] !min-h-[56px] !px-7">See how it works</a>
+    </div>
+    <p class="mt-4 text-[15px] text-white/70">3 minutes. Instant score. Free.</p>
   </div>
 </section>
 
-<!-- 2. HOW IT WORKS ===================================================== -->
-<section class="sec-white text-navy">
+<!-- 2. FREE SALES SNAPSHOT =============================================== -->
+<section id="snapshot" class="sec-white text-navy scroll-mt-4">
   <div class="mx-auto max-w-[720px] px-5 sm:px-8 py-16 sm:py-20">
-    <h2 class="fade text-[30px] sm:text-[40px] font-extrabold leading-[1.1] tracking-[-0.02em]">How it works</h2>
-    <ol class="mt-8 space-y-4">
-      {%- set steps = [
-        { t: "We prospect.", d: "We find the right companies and start the conversations.", c: "bg-sky-brand text-navy" },
-        { t: "We pitch.", d: "We run discovery and sales calls for your agency.", c: "bg-lilac-brand text-navy" },
-        { t: "We close.", d: "We negotiate within your pricing, then hand the deal to your team.", c: "bg-navy text-white" }
+    <p class="fade text-[13px] font-bold tracking-[.08em] text-navy/70">FREE SALES SNAPSHOT</p>
+    <h2 class="fade mt-3 text-[30px] sm:text-[40px] font-extrabold leading-[1.1] tracking-[-0.02em] [text-wrap:balance]">How healthy is your agency’s sales engine?</h2>
+    <p class="fade mt-4 text-[17px] leading-relaxed text-navy/80">Answer a few quick questions and get your sales score and your biggest gaps right away. If we look like a fit, you can book a free sales audit with Booker at the end.</p>
+    <ul class="mt-8 grid sm:grid-cols-3 gap-4">
+      {%- set snapCards = [
+        { t: "Quick", d: "About 3 minutes, no prep needed.", dot: "bg-sky-brand" },
+        { t: "Instant results", d: "See your score and the gaps holding new business back.", dot: "bg-lilac-brand" },
+        { t: "A clear next step", d: "Book a free 45-minute audit call and get a written findings report that’s yours to keep.", dot: "bg-navy" }
       ] %}
-      {%- for s in steps %}
-      <li class="fade flex items-start gap-4 rounded-[22px] lift-1 p-5">
-        <span class="inline-flex w-12 h-12 shrink-0 items-center justify-center rounded-full {{ s.c }} text-lg font-extrabold">{{ loop.index }}</span>
-        <span><span class="block text-xl font-extrabold">{{ s.t }}</span><span class="block mt-1 text-[16px] leading-relaxed text-navy/75">{{ s.d }}</span></span>
+      {%- for c in snapCards %}
+      <li class="fade rounded-[22px] lift-2 p-5 flex sm:flex-col gap-4">
+        <span class="block w-9 h-9 shrink-0 rounded-full {{ c.dot }}"></span>
+        <span><span class="block font-bold text-lg leading-snug">{{ c.t }}</span><span class="block mt-1 text-[16px] leading-relaxed text-navy/75">{{ c.d }}</span></span>
       </li>
       {%- endfor %}
-    </ol>
-    <p class="fade mt-8 text-[17px] leading-relaxed text-navy/80">Outreach goes out from your domain, calls happen under your name, and you approve every message first.</p>
+    </ul>
+    <a href="{{ snapshot.url }}"{{ snapshot.attrs | safe }} data-snap class="fade btn btn-blue mt-8 w-full sm:w-auto text-[17px] !min-h-[56px] !px-7">Start my snapshot</a>
+  </div>
+</section>
+
+<!-- 3. YOUR DEAL PATH ===================================================== -->
+<section class="lit overflow-hidden">
+  <div class="mx-auto max-w-[720px] px-5 sm:px-8 py-16 sm:py-20">
+    <h2 class="fade text-[30px] sm:text-[40px] font-extrabold leading-[1.1] tracking-[-0.02em]">Your deal path</h2>
+    <div class="fade mt-8 rounded-[26px] lift-2 text-navy p-6 sm:p-8">
+      <ol class="space-y-4">
+        {%- set path = [
+          { t: "Free Sales Snapshot", d: "Your sales score in about 3 minutes" },
+          { t: "Free audit", d: "A call with Booker and a written findings report" },
+          { t: "Build (weeks 1 to 3)", d: "Your sales foundation and system, on your accounts" },
+          { t: "Cold email and calling", d: "Under your agency’s name, approved by you first" },
+          { t: "Pitch and close", d: "Within the pricing you approve" },
+          { t: "Handed to your team", d: "Your team delivers the work" }
+        ] %}
+        {%- for st in path %}
+        <li class="flex items-start gap-4">
+          <span class="inline-flex w-10 h-10 shrink-0 items-center justify-center rounded-full font-extrabold {{ 'bg-navy text-white' if loop.last else ('bg-sky-brand text-navy' if loop.first else 'bg-mist text-navy') }}">{{ loop.index }}</span>
+          <span class="pt-1"><span class="block font-bold text-lg leading-tight">{{ st.t }}</span><span class="block mt-0.5 text-[15px] text-navy/70 leading-snug">{{ st.d }}</span></span>
+        </li>
+        {%- endfor %}
+      </ol>
+      <p class="mt-6 rounded-2xl bg-navy text-white px-4 py-3.5 text-[16px] font-semibold leading-snug">We handle the sale. You handle everything after it.</p>
+    </div>
   </div>
 </section>
 
@@ -110,8 +129,7 @@ calendarUrl: ""
       <div class="fade rounded-[22px] lift-2 p-5">
         <p class="font-bold text-lg">Probably not if</p>
         <ul class="mt-3 space-y-2.5 text-[16px] leading-snug text-navy/80">
-          <li class="flex gap-3"><span class="mt-[7px] w-2 h-2 rounded-full bg-lilac-brand shrink-0"></span>You need marketing, ads or a website</li>
-          <li class="flex gap-3"><span class="mt-[7px] w-2 h-2 rounded-full bg-lilac-brand shrink-0"></span>You want overnight growth or guaranteed numbers</li>
+          <li class="flex gap-3"><span class="mt-[7px] w-2 h-2 rounded-full bg-lilac-brand shrink-0"></span>You need marketing, ads, social media, content, or a new website</li>
           <li class="flex gap-3"><span class="mt-[7px] w-2 h-2 rounded-full bg-lilac-brand shrink-0"></span>Your team can't take on new work right now</li>
         </ul>
       </div>
@@ -119,81 +137,61 @@ calendarUrl: ""
   </div>
 </section>
 
-<!-- 3. FOUNDING PARTNER OFFER =========================================== -->
+<!-- 5. FOUNDING PARTNERS ================================================= -->
 <section class="lit overflow-hidden">
-  <div class="relative mx-auto max-w-[720px] px-5 sm:px-8 py-16 sm:py-20">
-    <h2 class="fade text-[30px] sm:text-[40px] font-extrabold leading-[1.1] tracking-[-0.02em]">Founding partner offer</h2>
-    <div class="fade mt-8 rounded-[26px] lift-2 text-navy p-6 sm:p-8">
-      {%- if showPrice %}
-      <p class="text-lg font-semibold leading-snug">Setup fee waived for our first {{ site.foundingSpotsTotal }} agencies.</p>
-      <dl class="mt-5 divide-y divide-navy/10 border-y border-navy/10">
-        <div class="flex items-baseline justify-between gap-4 py-4">
-          <dt class="font-semibold">Setup</dt>
-          <dd class="text-right"><span class="text-[22px] font-extrabold whitespace-nowrap">$0</span><span class="block text-[14px] text-navy/60">for founding partners</span></dd>
-        </div>
-        <div class="flex items-baseline justify-between gap-4 py-4">
-          <dt class="font-semibold">Monthly</dt>
-          <dd class="text-right text-[22px] font-extrabold whitespace-nowrap">${{ monthlyPrice }}<span class="text-[16px] font-bold">/mo</span></dd>
-        </div>
-      </dl>
-      <p class="mt-4 text-[16px] leading-relaxed text-navy/80">{{ commissionLine }}</p>
-      {%- else %}
-      <p class="text-[26px] sm:text-[32px] font-extrabold leading-tight tracking-[-0.01em]">Founding partner rate: setup fee waived for our first {{ site.foundingSpotsTotal }} agencies.</p>
-      <p class="mt-2 text-lg font-semibold">Ask on the call.</p>
-      {%- endif %}
-      <div class="mt-6 flex flex-wrap gap-2">
-        <span class="rounded-full bg-lilac-brand px-4 py-2 text-[15px] font-bold">{{ site.foundingSpotsOpen }} of {{ site.foundingSpotsTotal }} founding spots open</span>
-        <span class="rounded-full bg-mist px-4 py-2 text-[15px] font-bold">90-day minimum, then month to month</span>
-      </div>
+  <div class="mx-auto max-w-[720px] px-5 sm:px-8 py-16 sm:py-20">
+    <div class="fade rounded-[26px] lift-dark p-6 sm:p-8">
+      <h2 class="text-[28px] sm:text-[36px] font-extrabold leading-[1.12] tracking-[-0.02em] [text-wrap:balance]">We’re taking on our first {{ site.foundingSpotsTotal }} agencies as founding partners.</h2>
+      <p class="mt-4 text-[17px] leading-relaxed text-white/85">Founding partners get their setup fee waived. In return, we ask for honest feedback, a few introductions, and a testimonial if you’re happy with the work.</p>
+      <p class="mt-5 inline-flex rounded-full bg-lilac-brand px-4 py-2 text-[15px] font-bold text-navy">{{ site.foundingSpotsOpen }} of {{ site.foundingSpotsTotal }} spots open</p>
+      <div class="mt-7"><a href="{{ snapshot.url }}"{{ snapshot.attrs | safe }} data-snap class="btn btn-blue w-full sm:w-auto text-center text-[17px] !min-h-[56px] !px-7">Start with a free Sales Snapshot</a></div>
     </div>
   </div>
 </section>
 
-<!-- 4. BOOK A CALL ====================================================== -->
-<section id="book" class="sec-white text-navy scroll-mt-4">
-  <div class="mx-auto max-w-[720px] px-5 sm:px-8 pt-16 pb-12 sm:pt-20">
+<!-- 6. FOOTER CTA ======================================================== -->
+<section id="final" class="sec-white text-navy">
+  <div class="mx-auto max-w-[720px] px-5 sm:px-8 py-16 sm:py-20">
     <div class="fade flex items-center gap-4">
       <img src="/images/booker-small.jpg" alt="Booker Comin, founder of RevNook" width="72" height="72" loading="lazy" class="w-[72px] h-[72px] rounded-full object-cover object-top ring-4 ring-sky-brand">
-      <h2 class="text-[26px] sm:text-[34px] font-extrabold leading-[1.15] tracking-[-0.02em]">Hi, I’m Booker. Let’s see if we’re a fit.</h2>
+      <h2 class="text-[30px] sm:text-[40px] font-extrabold leading-[1.1] tracking-[-0.02em]">A clearer path to <span class="swipe text-white">revenue.</span></h2>
     </div>
-    <p class="fade mt-4 text-[16px] leading-relaxed text-navy/75">Pick a time below. In 20 minutes we’ll learn how you win clients today, see whether we’re a fit, and you’ll leave knowing the next step either way.</p>
-
-    <div class="fade mt-8 overflow-hidden rounded-[22px] lift-2">
-      {%- if calendarUrl %}
-      <iframe id="calendar" src="{{ calendarUrl }}" title="Book a 20-minute fit call with Booker" class="block w-full h-[720px] sm:h-[680px]" style="border:0" loading="lazy"></iframe>
-      {%- else %}
-      <div class="flex min-h-[320px] flex-col items-center justify-center gap-3 bg-mist p-8 text-center">
-        <p class="text-lg font-bold">Booking calendar goes here</p>
-        <p class="max-w-[26rem] text-[15px] text-navy/70">Paste your Google Calendar booking link into <code>calendarUrl</code> at the top of <code>src/fit-call.njk</code>.</p>
-      </div>
-      {%- endif %}
-    </div>
+    <p class="fade mt-4 text-[17px] leading-relaxed text-navy/80">Start with a free Sales Snapshot. If we look like a fit, you can book a free sales audit with Booker at the end.</p>
+    <a href="{{ snapshot.url }}"{{ snapshot.attrs | safe }} data-snap class="fade btn btn-blue mt-8 w-full text-[17px] !min-h-[56px]">{{ buttonText }}</a>
+    <p class="fade mt-3 text-center text-[15px] text-navy/60">3 minutes. Instant score. Free.</p>
+    <p class="fade mt-6 text-center text-[16px]">Questions? Email <span class="font-semibold select-all">{{ site.email }}</span></p>
   </div>
 
   <footer class="footer-deep text-white">
     <div class="mx-auto max-w-[720px] px-5 sm:px-8 pt-10 pb-28 sm:pb-12">
       <img src="/images/logo-white.png" alt="RevNook" width="640" height="92" loading="lazy" class="h-7 w-auto">
       <p class="mt-4 text-[16px] font-semibold">Good agencies deserve to grow.</p>
-      <p class="mt-1 text-[15px] text-white/70 select-all">booker@revnook.com</p>
+      <p class="mt-1 text-[15px] text-white/70 select-all">{{ site.email }}</p>
     </div>
   </footer>
 </section>
 
-<!-- STICKY MOBILE BUTTON (hidden on larger screens and once the calendar is on screen) -->
+<!-- STICKY MOBILE BUTTON (phones only; hidden while the hero or final button is on screen) -->
 <div id="stickyCta" class="sticky-cta fixed inset-x-0 bottom-0 z-50 sm:hidden bg-navy/95 backdrop-blur border-t border-white/10 px-4 pt-3" style="padding-bottom:max(12px, env(safe-area-inset-bottom))">
-  <a href="#book" data-book class="btn btn-blue w-full !min-h-[52px] text-[17px]">{{ stickyText }}</a>
+  <a href="{{ snapshot.url }}"{{ snapshot.attrs | safe }} data-snap class="btn btn-blue w-full !min-h-[52px] text-[17px]">{{ stickyText }}</a>
 </div>
 
 <script>
 (function () {
-  // Smooth scroll to the calendar from every booking button.
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  document.querySelectorAll('[data-book]').forEach(function (a) {
+
+  // Snapshot buttons open the Google Form. Until the form link is set, they scroll to the Snapshot section.
+  document.querySelectorAll('[data-snap]').forEach(function (a) {
     a.addEventListener('click', function (e) {
-      e.preventDefault();
-      document.getElementById('book').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
-      // Optional: track button clicks as a custom event once the Pixel is installed.
-      if (window.fbq) fbq('trackCustom', 'BookButtonClick');
+      if (a.getAttribute('href') === '#snapshot') {
+        e.preventDefault();
+        document.getElementById('snapshot').scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
+      }
+      // ==================== META PIXEL ====================
+      // Records Snapshot button clicks once the Pixel is installed. Fire the
+      // real "Lead" event when a form is submitted (for example from the
+      // Google Form's confirmation via Zapier or Make).
+      if (window.fbq) fbq('trackCustom', 'SnapshotClick');
     });
   });
 
@@ -208,43 +206,16 @@ calendarUrl: ""
     fades.forEach(function (el) { el.classList.add('in'); });
   }
 
-  // Hide the sticky mobile button while the booking section is on screen.
-  // Also hidden while the hero button is visible, so there's never two at once.
-  var sticky = document.getElementById('stickyCta'), book = document.getElementById('book'), hero = document.getElementById('heroCta');
-  if ('IntersectionObserver' in window && sticky && book && hero) {
-    var seen = { book: false, hero: true };
+  // Sticky button: hidden while the hero button or the final section is on screen.
+  var sticky = document.getElementById('stickyCta'), hero = document.getElementById('heroCta'), fin = document.getElementById('final');
+  if ('IntersectionObserver' in window && sticky && hero && fin) {
+    var seen = { hero: true, fin: false };
     sticky.classList.add('away');
     var ctaObs = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) { seen[en.target === book ? 'book' : 'hero'] = en.isIntersecting; });
-      sticky.classList.toggle('away', seen.book || seen.hero);
+      entries.forEach(function (en) { seen[en.target === fin ? 'fin' : 'hero'] = en.isIntersecting; });
+      sticky.classList.toggle('away', seen.hero || seen.fin);
     }, { threshold: 0.05 });
-    ctaObs.observe(book); ctaObs.observe(hero);
+    ctaObs.observe(hero); ctaObs.observe(fin);
   }
-
-  // ==================== META "SCHEDULE" EVENT ====================
-  // Fire this when a booking is COMPLETED:
-  //
-  //   if (window.fbq) fbq('track', 'Schedule');
-  //
-  // Google Calendar booking pages don't tell the page when someone
-  // finishes booking, so this line can't run automatically here.
-  // Recommended: send "Schedule" from outside the page with Zapier or
-  // Make (trigger: new event on your booking calendar → action: Meta
-  // Conversions API "Schedule"). If you later switch to Calendly or
-  // Cal.com, listen for their "booking completed" message and call the
-  // line above.
-  //
-  // Meanwhile, this records when someone starts using the calendar
-  // (a useful signal of intent, not a confirmed booking):
-  var cal = document.getElementById('calendar'), sentInteract = false;
-  if (cal) {
-    window.addEventListener('blur', function () {
-      if (!sentInteract && document.activeElement === cal) {
-        sentInteract = true;
-        if (window.fbq) fbq('trackCustom', 'CalendarInteract');
-      }
-    });
-  }
-  // ===============================================================
 })();
 </script>
