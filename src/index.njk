@@ -1,9 +1,10 @@
 ---
 layout: layouts/base.njk
-homeTitle: "RevNook | Fractional Revenue Partner for Agencies"
-description: "RevNook is the fractional sales partner for agencies: strategy, prospecting, sales calls and closing, plus the CRM behind it. Good agencies deserve to grow."
+homeTitle: "RevNook | Fractional Sales Team for Agencies"
+description: "RevNook builds your agency's sales system, then dials, sets, and closes new clients for you. Start with a free Sales Snapshot."
 ---
 {% include "sections/hero.njk" %}
+{% include "sections/snapshot.njk" %}
 {% include "sections/client-strip.njk" %}
 {% include "sections/why.njk" %}
 
@@ -45,4 +46,5 @@ description: "RevNook is the fractional sales partner for agencies: strategy, pr
 </section>
 {%- endif %}
 
+{% set bandSnapshot = true %}
 {% include "sections/contact.njk" %}
