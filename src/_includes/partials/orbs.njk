@@ -1,0 +1,28 @@
+{#- Flat ombré circles from the LinkedIn banners. Set `orbSet` before including:
+    "hero", "page", "contact" or "founding". Sizes and spots are kept to the
+    edges so headlines and buttons stay clear. Styles: .orb in src/styles/input.css -#}
+{%- if orbSet == "hero" %}
+  <span class="orb orb-ring hidden lg:block" style="width:560px;height:560px;left:-210px;top:-150px"></span>
+  <span class="orb orb-cy" style="width:clamp(150px,22vw,300px);height:clamp(150px,22vw,300px);left:clamp(-150px,-8vw,-70px);bottom:clamp(-150px,-9vw,-80px)"></span>
+  <span class="orb orb-pu hidden lg:block" style="width:150px;height:150px;left:44%;top:-78px"></span>
+  <span class="orb orb-wh hidden md:block" style="width:34px;height:34px;left:40%;bottom:56px"></span>
+  <span class="orb orb-cy hidden lg:block" style="width:22px;height:22px;left:51%;top:118px"></span>
+  <span class="orb orb-pu" style="width:clamp(70px,8vw,110px);height:clamp(70px,8vw,110px);right:clamp(-40px,-1vw,-10px);bottom:clamp(-50px,-3vw,-30px)"></span>
+  <span class="orb orb-wh hidden sm:block" style="width:22px;height:22px;right:7%;top:40px"></span>
+{%- elif orbSet == "page" %}
+  <span class="orb orb-ring hidden md:block" style="width:460px;height:460px;right:-120px;top:-200px"></span>
+  <span class="orb orb-pu" style="width:clamp(110px,14vw,200px);height:clamp(110px,14vw,200px);right:clamp(-70px,-3vw,-30px);top:clamp(-90px,-5vw,-50px)"></span>
+  <span class="orb orb-cy hidden md:block" style="width:clamp(120px,16vw,240px);height:clamp(120px,16vw,240px);right:15%;bottom:-150px"></span>
+  <span class="orb orb-wh hidden md:block" style="width:30px;height:30px;right:30%;top:36px"></span>
+  <span class="orb orb-cy hidden sm:block" style="width:20px;height:20px;right:9%;bottom:40px"></span>
+{%- elif orbSet == "contact" %}
+  <span class="orb orb-cy" style="width:clamp(130px,18vw,260px);height:clamp(130px,18vw,260px);right:clamp(-130px,-6vw,-60px);top:clamp(-130px,-7vw,-70px)"></span>
+  <span class="orb orb-pu hidden md:block" style="width:120px;height:120px;left:-44px;bottom:-50px"></span>
+  <span class="orb orb-wh hidden md:block" style="width:28px;height:28px;left:52%;bottom:48px"></span>
+  <span class="orb orb-pu hidden lg:block" style="width:20px;height:20px;left:46%;top:64px"></span>
+{%- elif orbSet == "founding" %}
+  <span class="orb orb-ring hidden lg:block" style="width:520px;height:520px;right:-140px;top:-120px"></span>
+  <span class="orb orb-pu hidden md:block" style="width:clamp(160px,20vw,280px);height:clamp(160px,20vw,280px);right:6%;top:50%;transform:translateY(-40%)"></span>
+  <span class="orb orb-cy" style="width:clamp(60px,7vw,96px);height:clamp(60px,7vw,96px);right:clamp(-30px,-1vw,-12px);bottom:clamp(-40px,-2vw,-20px)"></span>
+  <span class="orb orb-wh hidden md:block" style="width:30px;height:30px;right:30%;top:48px"></span>
+{%- endif %}
