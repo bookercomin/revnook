@@ -94,3 +94,11 @@ header#top{box-shadow:0 1px 0 rgba(255,255,255,.06),0 12px 30px -20px rgba(3,4,2
 .footer-deep{background:linear-gradient(180deg,#0A0D3F 0%,#070A30 100%)}
 
 @media (prefers-reduced-motion:reduce){.btn-blue:hover{transform:none}}
+
+/* Ombré circles (from the LinkedIn banners): flat discs, light at the top left to deeper at the
+   bottom right, with a soft shadow. Placed by src/_includes/partials/orbs.njk */
+.orb{position:absolute;border-radius:50%;pointer-events:none;box-shadow:0 10px 28px rgba(3,4,30,.45)}
+.orb-cy{background:linear-gradient(140deg,#7ff0ff 0%,#2fd3ff 40%,#3b7fe0 100%)}
+.orb-pu{background:linear-gradient(140deg,#d7a8ff 0%,#a45cf0 45%,#5b3fd6 100%)}
+.orb-wh{background:linear-gradient(140deg,#ffffff 0%,#e4e2fb 55%,#b9b4ee 100%)}
+.orb-ring{background:none;box-shadow:none;border:1.5px solid rgba(255,255,255,.14)}
