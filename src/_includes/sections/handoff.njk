@@ -1,0 +1,23 @@
+{%- set steps = [
+  { t: "You name an owner", when: "After day 90", d: "Any time after the 90-day minimum, choose the person on your team who will own the system." },
+  { t: "We transfer everything", when: "30 days", d: "Your playbook, tool access and open pipeline move over while we keep things running at your normal monthly fee." },
+  { t: "We train your team", when: "4 sessions", d: "Four training sessions, so your owner knows how to run the system day to day." },
+  { t: "You run it", when: "Optional advisory", d: "From here it's all yours. If you'd like us on call, light monthly advisory is available." }
+] -%}
+<section id="handoff" class="sec-white">
+  <div class="mx-auto max-w-site px-4 sm:px-6 py-16 lg:py-24">
+    <div class="grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] gap-6 items-end">
+      <h2 class="text-[32px] sm:text-[42px] font-extrabold leading-[1.08] tracking-[-0.02em] [text-wrap:balance]">The goal is for you to run it without us.</h2>
+      <p class="text-[17px] leading-relaxed text-navy/75">You decide when. Some agencies will want to take over soon after the first 90 days, and others will want us to keep running it. Either way, the handoff is planned from the start. We don't do recruiting or hiring.</p>
+    </div>
+    <ol class="mt-10 grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      {%- for s in steps %}
+      <li class="rounded-[24px] p-6 {{ 'lift-dark text-white' if loop.last else 'lift-1' }}">
+        <span class="inline-flex rounded-full px-3 py-1 text-[13px] font-bold {{ 'bg-lilac-brand text-navy' if loop.last else 'bg-sky-brand/25' }}">{{ s.when }}</span>
+        <p class="mt-4 text-xl font-extrabold leading-snug">{{ s.t }}</p>
+        <p class="mt-2 text-[16px] leading-relaxed {{ 'text-white/80' if loop.last else 'text-navy/75' }}">{{ s.d }}</p>
+      </li>
+      {%- endfor %}
+    </ol>
+  </div>
+</section>

@@ -1,19 +1,19 @@
 ---
 layout: layouts/base.njk
-homeTitle: "RevNook | Fractional Revenue Partner for Agencies"
-description: "RevNook is the fractional sales partner for agencies: strategy, prospecting, sales calls and closing, plus the CRM behind it. Good agencies deserve to grow."
+homeTitle: "RevNook | Outbound Sales for PR & Performance Marketing Agencies"
+description: "RevNook builds and runs outbound sales for PR and performance marketing agencies, then hands you the system when you're ready."
 ---
 {% include "sections/hero.njk" %}
-{% include "sections/client-strip.njk" %}
 {% include "sections/why.njk" %}
+{% include "sections/who.njk" %}
 
-<section class="sec-mist">
+<section class="sec-white">
   <div class="mx-auto max-w-site px-4 sm:px-6 py-16 lg:py-24">
     <h2 class="text-[32px] sm:text-[42px] font-extrabold leading-[1.08] tracking-[-0.02em] max-w-[40rem] [text-wrap:balance]">Everything you need to know, in three stops.</h2>
     <div class="mt-10 grid md:grid-cols-3 gap-5">
       {%- set stops = [
-        { url: "/services/", title: "What we handle", text: "Strategy, prospecting, sales calls, closing and the CRM behind it. Plus what's out of scope, so there are no surprises.", dot: "bg-sky-brand" },
-        { url: "/how-it-works/", title: "How it works", text: "A free sales audit, a three-week build, then cold email and cold calling go live, plus an honest look at whether we're a good fit.", dot: "bg-lilac-brand" },
+        { url: "/services/", title: "What we handle", text: "Prospecting, cold email, cold calling, sales calls and closing, plus the system behind it. And what's out of scope, so there are no surprises.", dot: "bg-sky-brand" },
+        { url: "/how-it-works/", title: "How it works", text: "A free sales audit, a three-week build, then cold email and cold calling go live. When you're ready, we hand the system to you.", dot: "bg-lilac-brand" },
         { url: "/about/", title: "Who you'll work with", text: "Meet Booker, a former agency co-founder and sales rep who leads every engagement.", dot: "bg-navy" }
       ] %}
       {%- for s in stops %}

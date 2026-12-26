@@ -1,5 +1,9 @@
 [
   {
+    "q": "Who do you work with?",
+    "a": "PR agencies and performance (paid-media) marketing agencies doing $1M to $10M a year, with room to take on more clients. If your agency sells outbound or lead generation itself, we’re probably not the right partner."
+  },
+  {
     "q": "What’s the free sales audit?",
     "a": "We interview you about how new business works at your agency today, then send a written findings report with our recommendations. It’s free and yours to keep whether or not you work with us."
   },
@@ -13,11 +17,15 @@
   },
   {
     "q": "How is RevNook priced?",
-    "a": "A one-time setup fee at signing for the Build, a monthly fee that starts when outbound goes live, and a share of the first 6 months of revenue from deals we close. Pricing depends on your agency’s size; we’ll walk you through it after your free audit."
+    "a": "A one-time setup fee at signing for the Build, a small monthly fee that starts when outbound goes live, and a commission on the deals we close. Pricing depends on your agency’s size; we’ll walk you through it after your free audit."
+  },
+  {
+    "q": "When do we pay commission?",
+    "a": "Only on deals we close. It’s a percentage of what you actually collect from that client in the deal’s first 12 months, so if a client doesn’t pay you, you don’t owe us commission on it."
   },
   {
     "q": "How long is the commitment?",
-    "a": "90 days from signing, then month to month with 30 days’ written notice. Email counts."
+    "a": "90 days from signing, then month to month with 30 days’ written notice. Email counts. You can start a handoff any time after the first 90 days."
   },
   {
     "q": "What do we pay for separately?",
@@ -41,10 +49,10 @@
   },
   {
     "q": "Do we own what you build?",
-    "a": "Yes. Your accounts, CRM data, lead lists and results are yours, along with the messaging and pipeline we create specifically for you."
+    "a": "Yes. Your accounts, CRM data, lead lists and results are yours, along with the messaging, playbook and pipeline we create specifically for you."
   },
   {
-    "q": "What if we want to build our own sales team later?",
-    "a": "Great, that’s the goal. You already own the system, and we’ll train your new hires on it before we hand it over."
+    "q": "How does the handoff work?",
+    "a": "Any time after the 90-day minimum, name the person who’ll own the system. Over 30 days, at your normal monthly fee, we transfer the playbook, tool access and open pipeline and run four training sessions. After that, light monthly advisory is optional."
   }
 ]

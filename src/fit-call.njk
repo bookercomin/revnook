@@ -3,8 +3,8 @@ layout: layouts/landing.njk
 permalink: /fit-call/
 robots: "noindex"
 eleventyExcludeFromCollections: true
-title: "RevNook | Fractional Sales Team for Agencies"
-description: "RevNook builds your agency's sales system, then dials, sets, and closes new clients for you. Start with a free Sales Snapshot."
+title: "RevNook | Outbound Sales for PR & Performance Marketing Agencies"
+description: "RevNook builds and runs outbound sales for PR and performance marketing agencies, then hands you the system. Start with a free Sales Snapshot."
 
 # =====================================================================
 #  TEST SETTINGS: change these to run ad tests. Nothing else to touch.
@@ -55,7 +55,7 @@ stickyText: "Get your free Sales Snapshot"
         } catch (e) {}
       })();
     </script>
-    <p class="mt-6 text-[18px] sm:text-xl leading-relaxed text-white/85 max-w-[34rem]">We build your agency’s sales system, then dial, set, and close new clients under your name, and hand them to your team.</p>
+    <p class="mt-6 text-[18px] sm:text-xl leading-relaxed text-white/85 max-w-[34rem]">We build and run outbound sales for PR and performance marketing agencies, then hand you the system when you’re ready. We book the meetings, run the sales calls, and close.</p>
     <div class="mt-9 flex flex-col sm:flex-row gap-3">
       <a href="{{ snapshot.url }}"{{ snapshot.attrs | safe }} data-snap id="heroCta" class="btn btn-blue w-full sm:w-auto text-[17px] !min-h-[56px] !px-7">{{ buttonText }}</a>
       <a href="/how-it-works/" class="btn btn-ghost w-full sm:w-auto text-[17px] !min-h-[56px] !px-7">See how it works</a>
@@ -87,10 +87,10 @@ stickyText: "Get your free Sales Snapshot"
   </div>
 </section>
 
-<!-- 3. YOUR DEAL PATH ===================================================== -->
+<!-- 3. YOUR PATH ===================================================== -->
 <section class="lit overflow-hidden">
   <div class="mx-auto max-w-[720px] px-5 sm:px-8 py-16 sm:py-20">
-    <h2 class="fade text-[30px] sm:text-[40px] font-extrabold leading-[1.1] tracking-[-0.02em]">Your deal path</h2>
+    <h2 class="fade text-[30px] sm:text-[40px] font-extrabold leading-[1.1] tracking-[-0.02em]">Your path</h2>
     <div class="fade mt-8 rounded-[26px] lift-2 text-navy p-6 sm:p-8">
       <ol class="space-y-4">
         {%- set path = [
@@ -98,8 +98,8 @@ stickyText: "Get your free Sales Snapshot"
           { t: "Free audit", d: "A call with Booker and a written findings report" },
           { t: "Build (weeks 1 to 3)", d: "Your sales foundation and system, on your accounts" },
           { t: "Cold email and calling", d: "Under your agency’s name, approved by you first" },
-          { t: "Pitch and close", d: "Within the pricing you approve" },
-          { t: "Handed to your team", d: "Your team delivers the work" }
+          { t: "Sales calls and closing", d: "Within the pricing you approve. Your team delivers the work" },
+          { t: "You take over the system", d: "When you’re ready, with a 30-day handoff and training" }
         ] %}
         {%- for st in path %}
         <li class="flex items-start gap-4">
@@ -108,7 +108,7 @@ stickyText: "Get your free Sales Snapshot"
         </li>
         {%- endfor %}
       </ol>
-      <p class="mt-6 rounded-2xl bg-navy text-white px-4 py-3.5 text-[16px] font-semibold leading-snug">We handle the sale. You handle everything after it.</p>
+      <p class="mt-6 rounded-2xl bg-navy text-white px-4 py-3.5 text-[16px] font-semibold leading-snug">We handle the sale now. You own the system for good.</p>
     </div>
   </div>
 </section>
@@ -121,7 +121,7 @@ stickyText: "Get your free Sales Snapshot"
       <div class="fade rounded-[22px] lift-2 p-5">
         <p class="font-bold text-lg">A great fit if</p>
         <ul class="mt-3 space-y-2.5 text-[16px] leading-snug text-navy/80">
-          <li class="flex gap-3"><span class="mt-[7px] w-2 h-2 rounded-full bg-sky-brand shrink-0"></span>Your agency does work you're proud of</li>
+          <li class="flex gap-3"><span class="mt-[7px] w-2 h-2 rounded-full bg-sky-brand shrink-0"></span>You run a PR or performance marketing agency doing $1M to $10M a year</li>
           <li class="flex gap-3"><span class="mt-[7px] w-2 h-2 rounded-full bg-sky-brand shrink-0"></span>You have room for more clients</li>
           <li class="flex gap-3"><span class="mt-[7px] w-2 h-2 rounded-full bg-sky-brand shrink-0"></span>New business still runs through you</li>
         </ul>
@@ -131,6 +131,7 @@ stickyText: "Get your free Sales Snapshot"
         <ul class="mt-3 space-y-2.5 text-[16px] leading-snug text-navy/80">
           <li class="flex gap-3"><span class="mt-[7px] w-2 h-2 rounded-full bg-lilac-brand shrink-0"></span>You need marketing, ads, social media, content, or a new website</li>
           <li class="flex gap-3"><span class="mt-[7px] w-2 h-2 rounded-full bg-lilac-brand shrink-0"></span>Your team can't take on new work right now</li>
+          <li class="flex gap-3"><span class="mt-[7px] w-2 h-2 rounded-full bg-lilac-brand shrink-0"></span>Your agency sells outbound or lead generation itself</li>
         </ul>
       </div>
     </div>
