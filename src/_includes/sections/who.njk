@@ -1,0 +1,26 @@
+{%- set audiences = [
+  { t: "PR agencies", dot: "bg-sky-brand", d: "PR is bought on trust, so a generic email blast does more harm than good. We research each prospect, open a real conversation and run the sales calls with care, in your name.", points: ["Messaging you approve before anything goes out", "A documented process in place of word of mouth", "New retainers that don't depend on who you know"] },
+  { t: "Performance marketing agencies", dot: "bg-lilac-brand", d: "You run paid media by the numbers, and your own pipeline should work the same way. We track meetings, opportunities and pipeline, and keep improving what works.", points: ["Clear reporting in a CRM you own", "Commission only on deals we close", "Outreach timed to real buying signals"] }
+] -%}
+<section id="who" class="sec-mist">
+  <div class="mx-auto max-w-site px-4 sm:px-6 py-16 lg:py-24">
+    <div class="grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] gap-6 items-end">
+      <h2 class="text-[32px] sm:text-[42px] font-extrabold leading-[1.08] tracking-[-0.02em] [text-wrap:balance]">Built for two kinds of agencies.</h2>
+      <p class="text-[17px] leading-relaxed text-navy/75">We work with PR agencies and performance (paid media) marketing agencies doing $1M to $10M a year: big enough to take on more clients, and ready for a pipeline that doesn't rely on referrals.</p>
+    </div>
+    <div class="mt-10 grid md:grid-cols-2 gap-5">
+      {%- for a in audiences %}
+      <div class="rounded-[24px] lift-2 p-6 sm:p-8">
+        <span class="block w-11 h-11 rounded-full {{ a.dot }}"></span>
+        <h3 class="mt-5 text-2xl font-extrabold leading-tight">{{ a.t }}</h3>
+        <p class="mt-3 text-navy/75 leading-relaxed">{{ a.d }}</p>
+        <ul class="mt-5 space-y-2.5 text-[16px] leading-snug text-navy/80">
+          {%- for x in a.points %}
+          <li class="flex gap-3"><span class="mt-[7px] w-2 h-2 rounded-full {{ a.dot }} shrink-0"></span>{{ x }}</li>
+          {%- endfor %}
+        </ul>
+      </div>
+      {%- endfor %}
+    </div>
+  </div>
+</section>

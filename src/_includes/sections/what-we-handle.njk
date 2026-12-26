@@ -1,7 +1,7 @@
 {%- set foundation = { t: "Your sales foundation", d: "Your ideal client profile, buyer personas, positioning, proof points, call scripts, objection handling and sales materials: everything your outreach and sales calls are built on." } -%}
 {%- set buildServices = [
   { t: "TAM mapping and ICP segmentation", d: "We map every company you could sell to (your total addressable market), then sort them by how well they fit your ideal client profile, so outreach goes to the best-fit accounts first." },
-  { t: "Buying-signal detection", d: "We watch for signs a company may be ready to buy, like new funding, hiring for marketing roles, leadership changes or new locations, and put those accounts at the front of the line." },
+  { t: "Buying-signal detection", d: "We watch for signs a company may be ready to buy, like new funding, a product launch, hiring for marketing or communications roles, or a leadership change, and put those accounts at the front of the line." },
   { t: "Lead enrichment and waterfall filtering", d: "We find the right decision-makers and verified contact details by checking several data sources in turn, then filter out anyone who doesn't fit." },
   { t: "Deliverability infrastructure", d: "We set up sending domains and mailboxes, configure authentication and warm them up, so your emails reach inboxes and your main domain stays protected." },
   { t: "CRM, sequences and automations", d: "We set up or clean up your CRM, connect your tools, and build the sequences and email automations that nurture leads and keep every follow-up on schedule." },
@@ -12,11 +12,15 @@
   { t: "Sales conversations and closing", d: "We run discovery and pitch calls in your name, negotiate within the pricing you approve, and close. You're welcome to join or co-lead the first few closing calls." },
   { t: "Continuous optimization", d: "We track meetings, opportunities and pipeline, and keep improving targeting, messaging and timing. We review it together in your check-ins and monthly review." }
 ] -%}
+{%- set handoffServices = [
+  { t: "Playbook, access and pipeline", d: "We transfer the written playbook, access to every tool, and the open deals in your pipeline, so nothing gets lost along the way." },
+  { t: "Training for your team", d: "Four training sessions get your new owner ready to run the system. After that, light monthly advisory is there if you want it." }
+] -%}
 <section id="what" class="sec-white">
   <div class="mx-auto max-w-site px-4 sm:px-6 py-16 lg:py-24">
     <div class="grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] gap-6 items-end">
-      <h2 class="text-[32px] sm:text-[42px] font-extrabold leading-[1.08] tracking-[-0.02em] [text-wrap:balance]">Your go-to-market system, built and run.</h2>
-      <p class="text-[17px] leading-relaxed text-navy/75">We don't just hand you a plan. In weeks 1 to 3 we build your agency's full go-to-market (GTM) system on your own accounts: the sales foundation, the data, the sending infrastructure and the AI-assisted automations behind it. From week 4, we run it and do the selling.</p>
+      <h2 class="text-[32px] sm:text-[42px] font-extrabold leading-[1.08] tracking-[-0.02em] [text-wrap:balance]">Your outbound sales, built, run and handed over.</h2>
+      <p class="text-[17px] leading-relaxed text-navy/75">We don't just hand you a plan. In weeks 1 to 3 we build your agency's full go-to-market (GTM) system on your own accounts: the sales foundation, the data, the sending infrastructure and the AI-assisted automations behind it. From week 4, we run it and do the selling. When you're ready, we hand it over.</p>
     </div>
 
     <div class="mt-12 grid lg:grid-cols-[260px_minmax(0,1fr)] gap-6 lg:gap-10">
@@ -43,13 +47,29 @@
       <div>
         <span class="inline-flex rounded-full bg-lilac-brand/30 px-3 py-1 text-[13px] font-bold">Run · Week 4 on</span>
         <h3 class="mt-4 text-2xl font-extrabold leading-tight">We run it and do the selling.</h3>
-        <p class="mt-3 text-navy/75 leading-relaxed">Cold email and cold calling go live. We set meetings, run the sales calls, close new clients and keep improving.</p>
+        <p class="mt-3 text-navy/75 leading-relaxed">Cold email and cold calling go live. We book the meetings, run the sales calls, close and keep improving.</p>
       </div>
       <ul class="grid sm:grid-cols-2 gap-4">
         {%- for s in runServices %}
         <li class="rounded-[22px] {{ 'sm:col-span-2 lift-dark text-white' if loop.last else 'lift-1' }} p-5 sm:p-6">
           <p class="font-bold text-lg leading-snug">{{ s.t }}</p>
           <p class="mt-2 text-[16px] leading-relaxed {{ 'text-white/80' if loop.last else 'text-navy/75' }}">{{ s.d }}</p>
+        </li>
+        {%- endfor %}
+      </ul>
+    </div>
+
+    <div class="mt-12 grid lg:grid-cols-[260px_minmax(0,1fr)] gap-6 lg:gap-10">
+      <div>
+        <span class="inline-flex rounded-full bg-navy text-white px-3 py-1 text-[13px] font-bold">Hand off · When you're ready</span>
+        <h3 class="mt-4 text-2xl font-extrabold leading-tight">We hand you the system.</h3>
+        <p class="mt-3 text-navy/75 leading-relaxed">Any time after the 90-day minimum, name the person who'll own it. The handoff takes 30 days.</p>
+      </div>
+      <ul class="grid sm:grid-cols-2 gap-4">
+        {%- for s in handoffServices %}
+        <li class="rounded-[22px] lift-1 p-5 sm:p-6">
+          <p class="font-bold text-lg leading-snug">{{ s.t }}</p>
+          <p class="mt-2 text-[16px] leading-relaxed text-navy/75">{{ s.d }}</p>
         </li>
         {%- endfor %}
       </ul>
