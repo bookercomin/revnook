@@ -36,6 +36,7 @@ This project needs a build step, so it replaces the old files rather than sittin
 
 - **`url`**: your website address. It's set to the Netlify staging address for now. **When you buy your domain, change this one line** (for example to `https://getrevnook.com`). Every page address, the sitemap, structured data, robots.txt, llms.txt and the RSS feed update automatically.
 - **`bookingUrl`**: paste your Google Calendar booking page or Calendly link here. Every "Let's talk" button on the contact band will use it. Leave it empty and the button opens an email instead.
+- **`auditBookingUrl`**: your Calendly link for the ad landing page (`/sales-audit/`, file `src/sales-audit.njk`). The calendar shows after someone fills in the form. Their answers are saved in Netlify under **Forms**, which needs form detection turned on.
 - **`email`** and **`phone`**: update if your contact details change, for example once your domain email is set up.
 
 ## Writing blog posts
