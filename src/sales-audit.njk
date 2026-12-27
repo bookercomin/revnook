@@ -1,0 +1,250 @@
+---
+layout: layouts/landing.njk
+permalink: /sales-audit/
+robots: "noindex"
+eleventyExcludeFromCollections: true
+title: "Free Sales Audit for PR & Performance Marketing Agencies | RevNook"
+description: "Book a free 20-minute sales audit with RevNook and get a written report on how your agency wins new business."
+
+# =====================================================================
+#  AD LANDING PAGE
+#  1. The visitor fills in four fields. Netlify Forms saves them
+#     (Netlify dashboard > Forms > "sales-audit").
+#  2. The Calendly calendar appears right away, with name and email filled in.
+#
+#  CALENDAR LINK: set "auditBookingUrl" in src/_data/site.json. While it is
+#  empty, the page says we'll email the visitor to set up a time.
+#  AD TRACKING: add ?utm_source=linkedin&utm_content=PR-A to the ad's link
+#  and those tags are saved with each person's answers.
+# =====================================================================
+callLength: "20-minute"
+revenueRanges: ["Under $1M", "$1M to $3M", "$3M to $10M", "Over $10M"]
+steps:
+  - t: "Tell us where to look"
+    d: "Four quick fields, then you pick a time."
+  - t: "Talk with Booker"
+    d: "A 20-minute call about how your agency finds and closes new clients today."
+  - t: "Get your written report"
+    d: "What’s working, where deals slip away, and what we’d fix first."
+---
+
+<style>
+  .fld{display:block;width:100%;min-height:52px;padding:0 1rem;border-radius:14px;border:1.5px solid rgba(10,13,63,.45);background-color:#fff;color:#0A0D3F;font:inherit;font-size:16px;font-weight:500}
+  .fld:focus{outline:3px solid #2FD3FF;outline-offset:1px;border-color:#0A0D3F}
+  .fld[aria-invalid="true"]{border-color:#B3261E}
+  select.fld{appearance:none;-webkit-appearance:none;padding-right:2.75rem;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230A0D3F' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 1rem center;background-size:18px}
+  .err{color:#B3261E;font-size:14px;font-weight:600;margin-top:.375rem}
+  #calendar{min-height:700px}
+  #calendar iframe{border:0;width:100%;min-height:700px;display:block}
+  [hidden]{display:none!important}
+</style>
+
+<!-- 1. HERO + FORM (swaps to the calendar after submit) ================== -->
+<section id="book" class="lit bg-navy text-white">
+  <div class="dots absolute inset-0 overflow-clip" aria-hidden="true">
+    <span class="orb orb-ring hidden lg:block" style="width:560px;height:560px;left:-210px;top:-150px"></span>
+    <span class="orb orb-cy hidden md:block" style="width:220px;height:220px;left:-90px;bottom:-110px"></span>
+    <span class="orb orb-pu" style="width:clamp(96px,14vw,190px);height:clamp(96px,14vw,190px);right:clamp(-70px,-3vw,-36px);top:clamp(-60px,-4vw,-46px)"></span>
+    <span class="orb orb-wh hidden lg:block" style="width:28px;height:28px;left:44%;bottom:64px"></span>
+    <span class="orb orb-cy hidden lg:block" style="width:20px;height:20px;left:50%;top:70px"></span>
+  </div>
+  <div class="relative mx-auto max-w-[1120px] px-5 sm:px-8 pt-7 pb-14 sm:pt-10 lg:pb-24">
+    <img src="/images/logo-white.png" alt="RevNook" width="640" height="92" class="h-7 w-auto sm:h-8">
+
+    <div id="formView" class="mt-10 lg:mt-16 grid lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] gap-9 lg:gap-16 items-center">
+      <div>
+        <h1 class="text-[clamp(31px,9.75vw,38px)] sm:text-[52px] lg:text-[58px] font-extrabold leading-[1.06] tracking-[-0.02em]">Get a <span class="swipe">free sales audit</span> for your agency.</h1>
+        <p class="mt-5 text-[17px] sm:text-xl leading-relaxed text-white/85 max-w-[33rem]">For PR and performance marketing agencies. We’ll look at how you win new business today and send you a written report on what to fix first.</p>
+        <p class="hidden lg:block mt-5 text-[17px] text-white/85">It’s yours to keep, whether or not we work together.</p>
+      </div>
+
+      <div class="nook rounded-[28px] lift-2 text-navy p-6 sm:p-8">
+        <h2 class="text-2xl font-extrabold tracking-[-0.01em]">Book your free audit</h2>
+        <p class="mt-1.5 text-[16px] text-navy/75">Fill this in, then pick a time on the next step.</p>
+        <form id="auditForm" name="sales-audit" method="POST" action="/sales-audit/" data-netlify="true" netlify-honeypot="company-fax" class="mt-5 space-y-4">
+          <p hidden><label>Leave this empty: <input name="company-fax" tabindex="-1" autocomplete="off"></label></p>
+          <input type="hidden" name="utm_source"><input type="hidden" name="utm_medium"><input type="hidden" name="utm_campaign"><input type="hidden" name="utm_content">
+          <div>
+            <label for="f-name" class="block mb-1.5 text-[15px] font-bold">Your name</label>
+            <input id="f-name" name="name" type="text" autocomplete="name" required class="fld" data-err="Please enter your name.">
+          </div>
+          <div>
+            <label for="f-email" class="block mb-1.5 text-[15px] font-bold">Work email</label>
+            <input id="f-email" name="email" type="email" autocomplete="email" required class="fld" data-err="Please enter a valid email, like you@agency.com.">
+          </div>
+          <div>
+            <label for="f-site" class="block mb-1.5 text-[15px] font-bold">Agency website</label>
+            <input id="f-site" name="website" type="text" inputmode="url" autocomplete="url" autocapitalize="none" spellcheck="false" placeholder="youragency.com" pattern="\s*\S+\.\S+\s*" required class="fld placeholder:text-navy/60" data-err="Please enter your website, like youragency.com.">
+          </div>
+          <div>
+            <label for="f-rev" class="block mb-1.5 text-[15px] font-bold">Yearly revenue</label>
+            <select id="f-rev" name="revenue" required class="fld" data-err="Please choose a range.">
+              <option value="">Choose a range</option>
+              {%- for r in revenueRanges %}
+              <option>{{ r }}</option>
+              {%- endfor %}
+            </select>
+          </div>
+          <button id="submitBtn" type="submit" class="btn btn-blue w-full text-[17px] !min-h-[56px]">Continue to pick a time</button>
+          <p id="formError" class="err" role="alert" hidden>That didn’t go through. Please try again, or email {{ site.email }}.</p>
+          <p class="text-center text-[14px] leading-snug text-navy/70">We’ll only use this to prepare for your call and follow up with you.</p>
+        </form>
+      </div>
+    </div>
+
+    <div id="bookView" class="mt-10 lg:mt-14" hidden>
+      <h2 id="bookTitle" tabindex="-1" class="text-[34px] sm:text-[46px] font-extrabold leading-[1.08] tracking-[-0.02em] outline-none">Now pick a time.</h2>
+      <p id="bookText" class="mt-3 text-[17px] sm:text-xl leading-relaxed text-white/85 max-w-[38rem]">Your {{ callLength }} call is with Booker, RevNook’s founder. Choose whatever works best for you.</p>
+      <p id="saveNote" class="mt-3 text-[16px] font-semibold text-white" hidden>Your answers didn’t save, but your booking will still come through.</p>
+      <div id="calendarCard" class="mt-7 rounded-[28px] lift-2 text-navy overflow-hidden"><div id="calendar"></div></div>
+      <p id="calendarLink" class="mt-4 text-[16px] text-white/85">Calendar not loading? <a id="calendarOpen" href="#" target="_blank" rel="noopener" class="font-bold text-white underline decoration-sky-brand decoration-2 underline-offset-4">Open it in a new tab</a></p>
+      <div id="bookedCard" class="mt-7 rounded-[28px] lift-2 text-navy p-6 sm:p-8 max-w-[44rem]" hidden>
+        <p class="text-xl font-extrabold">Want a head start?</p>
+        <p class="mt-2 text-[17px] leading-relaxed text-navy/80">Take the Sales Snapshot before we talk. It’s optional, takes about 3 minutes, and helps us spend the call on what matters most.</p>
+        <a href="{{ snapshot.url }}"{{ snapshot.attrs | safe }} class="btn btn-navy mt-5">Take the Sales Snapshot</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div id="rest">
+<!-- 2. WHAT HAPPENS ===================================================== -->
+<section class="sec-white text-navy">
+  <div class="mx-auto max-w-[1120px] px-5 sm:px-8 py-14 sm:py-20">
+    <h2 class="text-[30px] sm:text-[40px] font-extrabold leading-[1.1] tracking-[-0.02em]">How the audit works</h2>
+    <ol class="mt-8 grid md:grid-cols-3 gap-4">
+      {%- for s in steps %}
+      <li class="rounded-[24px] lift-1 p-6 flex md:block gap-4">
+        <span class="inline-flex w-10 h-10 shrink-0 items-center justify-center rounded-full bg-sky-brand font-extrabold">{{ loop.index }}</span>
+        <div><p class="md:mt-4 text-xl font-extrabold leading-snug">{{ s.t }}</p>
+        <p class="mt-1.5 text-[16px] leading-relaxed text-navy/75">{{ s.d }}</p></div>
+      </li>
+      {%- endfor %}
+    </ol>
+  </div>
+</section>
+
+<!-- 3. WHO YOU'LL TALK TO + FIT ========================================= -->
+<section class="sec-mist text-navy">
+  <div class="mx-auto max-w-[1120px] px-5 sm:px-8 py-14 sm:py-20 grid lg:grid-cols-2 gap-10 lg:gap-16">
+    <div>
+      <div class="flex items-center gap-4">
+        <img src="/images/booker-small.jpg" alt="Booker Comin, founder of RevNook" width="80" height="80" loading="lazy" class="w-20 h-20 shrink-0 rounded-full object-cover object-top">
+        <h2 class="text-[28px] sm:text-[34px] font-extrabold leading-[1.1] tracking-[-0.02em]">You’ll talk with Booker.</h2>
+      </div>
+      <p class="mt-5 text-[17px] leading-relaxed text-navy/80">Before RevNook, Booker ran his own marketing agency and worked with 17 clients. He’s also worked the phones as a sales development rep, so he knows both sides: delivering great work, and finding the next client.</p>
+      <p class="mt-4 text-[17px] leading-relaxed text-navy/80">RevNook builds and runs outbound sales for agencies. We book the meetings, run the sales calls and close, then hand you the system when you’re ready.</p>
+    </div>
+    <div>
+      <h2 class="text-[28px] sm:text-[34px] font-extrabold leading-[1.1] tracking-[-0.02em] lg:min-h-[80px] lg:flex lg:items-center">A good fit if</h2>
+      <ul class="mt-5 space-y-4 text-[17px] leading-snug">
+        {%- for f in ["You run a PR or performance marketing agency", "You bring in $1M to $10M a year", "You have room for more clients", "New business still depends on you or on referrals"] %}
+        <li class="flex items-start gap-3"><span class="inline-flex w-6 h-6 shrink-0 items-center justify-center rounded-full bg-sky-brand" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#0A0D3F" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"></path></svg></span><span class="font-semibold">{{ f }}</span></li>
+        {%- endfor %}
+      </ul>
+      <a href="#book" id="backToForm" class="btn btn-navy mt-8 w-full sm:w-auto !min-h-[56px] !px-7 text-[17px]">Book your free audit</a>
+    </div>
+  </div>
+</section>
+</div>
+
+<footer class="footer-deep text-white">
+  <div class="mx-auto max-w-[1120px] px-5 sm:px-8 py-10 flex flex-wrap items-center justify-between gap-x-8 gap-y-3">
+    <img src="/images/logo-white.png" alt="RevNook" width="640" height="92" loading="lazy" class="h-7 w-auto">
+    <p class="text-[15px] text-white/80">Questions? Email <a href="mailto:{{ site.email }}" class="font-semibold text-white underline underline-offset-4">{{ site.email }}</a></p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var bookingUrl = {{ (site.auditBookingUrl or "") | json | safe }};
+  var $ = function (id) { return document.getElementById(id); };
+  var form = $('auditForm'), button = $('submitBtn'), buttonText = button.textContent;
+  var fields = [].slice.call(form.querySelectorAll('.fld'));
+  var UTM = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content'];
+  var query = new URLSearchParams(location.search);
+  UTM.forEach(function (k) { form.elements[k].value = query.get(k) || ''; });
+
+  // Load Calendly's script when someone starts the form, so the calendar is ready at submit.
+  var calendly;
+  function loadCalendly() {
+    if (!calendly) calendly = new Promise(function (resolve, reject) {
+      var s = document.createElement('script');
+      s.src = 'https://assets.calendly.com/assets/external/widget.js';
+      s.onload = resolve; s.onerror = reject;
+      document.head.appendChild(s);
+    });
+    return calendly;
+  }
+  if (bookingUrl) form.addEventListener('focusin', function () { loadCalendly().catch(function () {}); }, { once: true });
+
+  // Our own messages instead of the browser's pop-ups.
+  form.noValidate = true;
+  function check(f) {
+    var ok = f.validity.valid && f.value.trim() !== '', msg = $(f.id + '-err');
+    if (ok) { if (msg) msg.remove(); f.removeAttribute('aria-invalid'); f.removeAttribute('aria-describedby'); return true; }
+    if (!msg) {
+      msg = document.createElement('p'); msg.className = 'err'; msg.id = f.id + '-err'; msg.textContent = f.getAttribute('data-err');
+      f.after(msg);
+    }
+    f.setAttribute('aria-invalid', 'true'); f.setAttribute('aria-describedby', msg.id);
+    return false;
+  }
+  fields.forEach(function (f) { f.addEventListener('input', function () { if (f.getAttribute('aria-invalid')) check(f); }); });
+
+  function save(body) {
+    var stop = new AbortController(), timer = setTimeout(function () { stop.abort(); }, 8000);
+    return fetch('/sales-audit/', {
+      method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: body, signal: stop.signal
+    }).then(function (r) { if (!r.ok) throw new Error('Form not saved: ' + r.status); })
+      .finally(function () { clearTimeout(timer); });
+  }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var bad = fields.filter(function (f) { return !check(f); });
+    if (bad.length) { bad[0].focus(); return; }
+    var data = new URLSearchParams(new FormData(form));
+    data.set('form-name', 'sales-audit');
+    button.disabled = true; button.textContent = 'One moment…'; $('formError').hidden = true;
+    save(data.toString()).then(function () { showBooking(true); }, function () {
+      // If saving fails, still let them book. Without a calendar, ask them to try again.
+      if (bookingUrl) return showBooking(false);
+      button.disabled = false; button.textContent = buttonText; $('formError').hidden = false;
+    });
+  });
+
+  function showBooking(saved) {
+    var first = form.elements.name.value.trim().split(/\s+/)[0];
+    $('formView').hidden = true; $('rest').hidden = true; $('bookView').hidden = false;
+    $('saveNote').hidden = saved;
+    if (bookingUrl) {
+      $('bookTitle').textContent = 'Thanks, ' + first + '. Now pick a time.';
+      var url = new URL(bookingUrl);
+      url.searchParams.set('name', form.elements.name.value.trim());
+      url.searchParams.set('email', form.elements.email.value.trim());
+      UTM.forEach(function (k) { if (form.elements[k].value) url.searchParams.set(k, form.elements[k].value); });
+      $('calendarOpen').href = url.href;
+      loadCalendly().then(function () {
+        window.Calendly.initInlineWidget({ url: url.href, parentElement: $('calendar'), resize: true });
+      }).catch(function () { $('calendarCard').hidden = true; });
+    } else {
+      $('bookTitle').textContent = 'Thanks, ' + first + '. We’ve got it.';
+      $('bookText').textContent = 'Booker will email you within one business day to set up your call.';
+      $('calendarCard').hidden = true; $('calendarLink').hidden = true;
+    }
+    window.scrollTo(0, 0);
+    $('bookTitle').focus({ preventScroll: true });
+  }
+
+  // Calendly tells the page when a time is booked.
+  window.addEventListener('message', function (e) {
+    if (e.origin !== 'https://calendly.com' || !e.data || e.data.event !== 'calendly.event_scheduled') return;
+    $('bookTitle').textContent = 'You’re booked.';
+    $('bookText').textContent = 'Check your email for the calendar invite. Talk soon.';
+    $('saveNote').hidden = true; $('calendarCard').hidden = true; $('calendarLink').hidden = true; $('bookedCard').hidden = false;
+    window.scrollTo(0, 0);
+    $('bookTitle').focus({ preventScroll: true });
+  });
+})();
+</script>

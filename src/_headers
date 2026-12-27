@@ -15,3 +15,6 @@
 
 /fit-call/*
   X-Robots-Tag: noindex
+
+/sales-audit/*
+  X-Robots-Tag: noindex
